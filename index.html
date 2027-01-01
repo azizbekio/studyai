@@ -755,23 +755,8 @@ tr:last-child td{border:none}
       <div class="form-group"><label class="form-label" for="userGoal" data-i18n="f.goal">Maqsad</label><input id="userGoal" placeholder="IELTS 7.0"></div>
     </div>
     <div class="form-group"><label class="form-label" for="userTarget" data-i18n="set.target">Kunlik soat maqsadi</label><input id="userTarget" type="number" min="1" max="16" step="0.5" placeholder="3"></div>
-    <button class="btn btn-gold" onclick="saveUserInfo()" data-i18n="btn.save">Saqlash</button></div>
-
-  <div class="card"><div class="card-title" data-i18n="set.cloud">Bulut zaxirasi</div>
-    <div id="syncInfo" style="font-size:13px;color:var(--text2)"></div>
-    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">
-      <button class="btn btn-ghost btn-sm" onclick="cloudPush()" data-i18n="set.push">Bulutga saqlash</button>
-      <button class="btn btn-ghost btn-sm" onclick="cloudPull()" data-i18n="set.pull">Bulutdan yuklash</button>
-    </div>
-    <div class="hint" data-i18n="set.cloudhint">Google bilan kirgan bo'lsangiz, boshqa qurilmada ham shu ma'lumotni ochasiz.</div>
+    <button class="btn btn-gold" onclick="saveUserInfo()" data-i18n="btn.save">Saqlash</button>
     <div class="hint" data-i18n="set.privacy">Google bilan kirsangiz, vazifa va kartochkalaringiz nusxasi yo'qolmasligi uchun serverda saqlanadi.</div></div>
-
-  <div class="card"><div class="card-title" data-i18n="set.data">Ma'lumotlar</div>
-    <div style="display:flex;gap:9px;flex-wrap:wrap">
-      <button class="btn btn-ghost btn-sm" onclick="exportData()" data-i18n="set.export">Zaxira yuklab olish</button>
-      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importFile').click()" data-i18n="set.import">Zaxiradan tiklash</button>
-      <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(this)">
-    </div></div>
 
   <div class="card" style="border-color:color-mix(in srgb,var(--undone) 30%,transparent)">
     <div class="card-title" style="color:var(--undone)" data-i18n="set.danger">Xavfli zona</div>
@@ -837,9 +822,9 @@ const I18N = {
   'about.text':'StudyAI is an AI-assisted study platform for students: daily tasks, an AI mentor, self-testing quizzes, spaced-repetition flashcards, statistics, streaks and levels. Data lives on your device; cloud backup is optional.',
   'set.h':'Settings','set.sub':'Profile, appearance, language and data.','set.lang':'Language','set.langhint':'The AI replies in the selected language.',
   'set.theme':'Appearance','set.blue':'Lapis','set.dark':'Dark','set.light':'Light','set.profile':'Profile','set.target':'Daily hour goal',
-  'set.cloud':'Cloud backup','set.push':'Save to cloud','set.pull':'Load from cloud','set.cloudhint':'Signed in with Google? Open the same data on any device.',
-  'set.data':'Data','set.export':'Download backup',
-  'set.import':'Restore from backup','set.danger':'Danger zone','set.wipe':'Delete all data',
+  
+  
+  'set.danger':'Danger zone','set.wipe':'Delete all data',
   'btn.save':'Save','btn.copy':'Copy','btn.clear':'Clear','btn.close':'Close'
  }
 };
@@ -1069,7 +1054,6 @@ function go(page){
   if (page==='stats'){ renderStats(); renderBadges(); }
   if (page==='history') renderHistory();
   if (page==='learn') renderCards();
-  if (page==='settings') paintSync();
   if (page==='chat') setTimeout(()=>{ const b=$('chatMessages'); b.scrollTop=b.scrollHeight; }, 40);
   closeSidebar(); window.scrollTo(0,0); location.hash = page; track('page_view', { page_name: page });
 }
@@ -1704,7 +1688,7 @@ async function syncCloud(silent, okMsg){
       applyCloud(d.data);
     }
     localStorage.setItem('sai-synced', String(Date.now()));
-    paintSync(); if (!silent) toast(okMsg || s('pushed'),'ok');
+    if (!silent) toast(okMsg || s('pushed'),'ok');
   }catch(e){ if(!silent) toast(e.message,'err'); }
 }
 function applyCloud(x){
@@ -1721,12 +1705,6 @@ function applyCloud(x){
 }
 function cloudPush(silent){ return syncCloud(silent === true); }
 function cloudPull(silent){ return syncCloud(silent === true, s('pulled')); }
-function paintSync(){
-  const at = localStorage.getItem('sai-synced');
-  $('syncInfo').textContent = !userInfo.email ? s('cloudOff')
-    : (at ? (lang==='en'?'Last sync: ':'Oxirgi sinxron: ') + new Date(Number(at)).toLocaleString() : (lang==='en'?'Not synced yet':'Hali sinxronlanmagan'));
-}
-
 /* ==================== USER / SETTINGS ==================== */
 function paintUser(){
   const n = userInfo.name || 'Foydalanuvchi';
@@ -1752,28 +1730,6 @@ function setTheme(x){
   ['blue','dark','light'].forEach(k=>{ const b=$('theme-'+k); if(b) b.classList.toggle('active',k===x); });
   const m=document.querySelector('meta[name=theme-color]'); if(m) m.setAttribute('content',cssVar('--bg'));
   if ($('page-stats').classList.contains('active')) renderStats();
-}
-function exportData(){
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({exported:new Date().toISOString(),...snapshot()},null,2)],{type:'application/json'}));
-  a.download='studyai-backup-'+todayKey()+'.json'; a.click(); toast(s('saved'),'ok');
-}
-function safeItems(list){
-  return list.filter(i => i && typeof i === 'object').map((i, n) => ({ ...i, id: Number(i.id) || Date.now() + n, u: Date.now() }));
-}
-function importData(input){
-  const f=input.files[0]; if(!f) return;
-  const r=new FileReader();
-  r.onload=()=>{ try{
-      const d=JSON.parse(r.result);
-      if(Array.isArray(d.tasks)){allTasks=safeItems(d.tasks);LS.set('sai-alltasks',allTasks);}
-      if(Array.isArray(d.history)){history=safeItems(d.history);LS.set('sai-history',history);}
-      if(Array.isArray(d.cards)){cards=safeItems(d.cards);LS.set('sai-cards',cards);}
-      if(typeof d.xp==='number'){xp=d.xp;LS.set('sai-xp',xp);}
-      if(d.user){userInfo=d.user;LS.set('sai-user',userInfo);}
-      paintUser(); renderTasks(); renderCards(); toast(s('saved'),'ok'); queueSync();
-    }catch(e){ toast('—','err'); } };
-  r.readAsText(f); input.value='';
 }
 function clearAllData(){
   if (!confirm(lang==='en'?'Delete everything on this device?':"Shu qurilmadagi hamma narsa o'chiriladi. Davom etasizmi?")) return;
@@ -1855,7 +1811,7 @@ window.addEventListener('load', () => { a11y(); renderDay(); });
     ? now.toDateString()
     : dUZ[now.getDay()]+', '+now.getDate()+' '+mUZ[now.getMonth()]+' '+now.getFullYear();
   $('mobileDate').textContent = now.getDate()+' '+mUZ[now.getMonth()].slice(0,3);
-  paintUser(); renderTasks(); renderChat(); renderCards(); paintTimer(); paintSync(); checkBadges();
+  paintUser(); renderTasks(); renderChat(); renderCards(); paintTimer(); checkBadges();
   const h=location.hash.slice(1); if (h && $('page-'+h)) go(h);
   document.addEventListener('keydown', e => { if (e.key==='Escape'){ closeModal(); closeSidebar(); } });
   if (userInfo.email) setTimeout(()=>cloudPull(true), 800);
