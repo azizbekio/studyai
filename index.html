@@ -1005,7 +1005,7 @@ function parseJSONBlock(text){
 }
 async function pingAI(){
   $('aiStatus').textContent = '…';
-  try{ await callAI('Reply with one word: OK', {max_tokens:10}); $('aiStatus').innerHTML='<span style="color:var(--done)">OK</span>'; }
+  try{ await callAI('Reply with one word: OK', {max_tokens:300}); $('aiStatus').innerHTML='<span style="color:var(--done)">OK</span>'; }
   catch(e){ $('aiStatus').innerHTML='<span style="color:var(--undone)">'+esc(e.message)+'</span>'; }
 }
 
@@ -1145,7 +1145,7 @@ function renderDay(){
   const target = Number(userInfo.target) || 3;
   const planned = Math.round(today.reduce((a,t)=>a+(t.hours||0),0)*10)/10;
   $('dayHours').textContent = planned;
-  $('dayTarget').textContent = en ? 'of ' + target + ' hours planned' : '/ ' + target + ' soat rejalangan';
+  $('dayTarget').textContent = en ? 'hours planned, daily goal ' + target : 'soat rejalandi, kunlik maqsad ' + target;
   let line = today.slice().reverse().map(t =>
     '<button type="button" class="seg '+(t.status!=='pending'?t.status:'')+'" style="--h:'+(Number(t.hours)||1)+'" title="'+esc(t.name)+'" aria-label="'+esc(t.name)+'" onclick="showTask('+Number(t.id)+')">'+esc(t.name)+'</button>').join('');
   const free = Math.round((target - planned)*10)/10;
@@ -1153,6 +1153,7 @@ function renderDay(){
   $('dayLine').innerHTML = line;
   $('dayNote').textContent = !today.length ? (en?'Add a task and it will fill your day.':"Vazifa qo\u2019shing \u2014 u kuningizdan joy oladi.")
     : free > 0 ? (en? free+' hours still free.' : 'Yana '+free+' soat bo\u2019sh.')
+    : free < 0 ? (en? (-free)+' hours over your goal. Change the goal in Settings.' : 'Maqsaddan '+(-free)+' soat ko\u2019p. Maqsadni Sozlamalarda o\u2018zgartirasiz.')
     : (en?'Your daily goal is fully planned.':"Kunlik maqsad to\u2019liq rejalandi.");
   $('dayStreak').textContent = calcStreak().streak;
   $('dayXp').textContent = xp;
@@ -1690,14 +1691,17 @@ function exportData(){
   a.href=URL.createObjectURL(new Blob([JSON.stringify({exported:new Date().toISOString(),...snapshot()},null,2)],{type:'application/json'}));
   a.download='studyai-backup-'+todayKey()+'.json'; a.click(); toast(s('saved'),'ok');
 }
+function safeItems(list){
+  return list.filter(i => i && typeof i === 'object').map((i, n) => ({ ...i, id: Number(i.id) || Date.now() + n }));
+}
 function importData(input){
   const f=input.files[0]; if(!f) return;
   const r=new FileReader();
   r.onload=()=>{ try{
       const d=JSON.parse(r.result);
-      if(Array.isArray(d.tasks)){allTasks=d.tasks;LS.set('sai-alltasks',allTasks);}
-      if(Array.isArray(d.history)){history=d.history;LS.set('sai-history',history);}
-      if(Array.isArray(d.cards)){cards=d.cards;LS.set('sai-cards',cards);}
+      if(Array.isArray(d.tasks)){allTasks=safeItems(d.tasks);LS.set('sai-alltasks',allTasks);}
+      if(Array.isArray(d.history)){history=safeItems(d.history);LS.set('sai-history',history);}
+      if(Array.isArray(d.cards)){cards=safeItems(d.cards);LS.set('sai-cards',cards);}
       if(typeof d.xp==='number'){xp=d.xp;LS.set('sai-xp',xp);}
       if(d.user){userInfo=d.user;LS.set('sai-user',userInfo);}
       paintUser(); renderTasks(); renderCards(); toast(s('saved'),'ok');

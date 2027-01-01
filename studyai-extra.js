@@ -154,6 +154,7 @@
       if (d.error) { toast(String(d.error), 'err'); return; }
 
       googleUserData = d;
+      openAccount(d.email);
       if (d.session) setSession(d.session);
       exSessionWarned = false;
       var bar = q('exSessionBar'); if (bar) bar.remove();
@@ -1648,6 +1649,54 @@
       .then(function () { busy(btn, false, L('Saqlash', 'Save')); });
   };
 
+  /* ---- Har bir akkauntning ma'lumoti ALOHIDA saqlanadi ----
+     Hisobdan chiqilganda vazifa, chat, kartochka va XP shu email nomi
+     ostida chetga olib qo'yiladi; o'sha email bilan kirilganda qaytadi. */
+  var ACCOUNT_KEYS = ['sai-alltasks', 'sai-history', 'sai-user', 'sai-chat', 'sai-cards', 'sai-xp', 'sai-badges',
+    'sai-best-streak', 'sai-quizcount', 'sai-coins', 'sai-subjects', 'sai-username', 'sai-bio', 'sai-avatar',
+    'sai-club', 'sai-club-seen', 'sai-synced'];
+
+  function currentOwner() {
+    return String(LS.get('sai-owner', '') || (LS.get('sai-user-info', null) || {}).email || '').toLowerCase();
+  }
+
+  function stashAccount() {
+    var owner = currentOwner();
+    if (!owner) return;                       // mehmon: ajratadigan narsa yo'q
+    var data = {};
+    ACCOUNT_KEYS.forEach(function (k) { var v = localStorage.getItem(k); if (v !== null) data[k] = v; });
+    try { localStorage.setItem('sai-stash:' + owner, JSON.stringify(data)); }
+    catch (err) { return; }                   // joy yetmasa hech narsani o'chirmaymiz
+    ACCOUNT_KEYS.forEach(function (k) { localStorage.removeItem(k); });
+    localStorage.removeItem('sai-owner');
+  }
+
+  function openAccount(email) {
+    email = String(email || '').toLowerCase();
+    if (!email) return;
+    var owner = currentOwner();
+    if (owner && owner !== email) stashAccount();
+    var saved = LS.get('sai-stash:' + email, null);
+    if (saved) {
+      /* mehmon bo'lib qo'shilgan vazifa va kartochkalar yo'qolmasin */
+      var guest = { 'sai-alltasks': LS.get('sai-alltasks', []), 'sai-history': LS.get('sai-history', []), 'sai-cards': LS.get('sai-cards', []) };
+      ACCOUNT_KEYS.forEach(function (k) { if (saved[k] !== undefined) localStorage.setItem(k, saved[k]); });
+      Object.keys(guest).forEach(function (k) {
+        var have = LS.get(k, []), ids = have.map(function (i) { return i.id; });
+        LS.set(k, have.concat(guest[k].filter(function (i) { return ids.indexOf(i.id) < 0; })));
+      });
+      localStorage.removeItem('sai-stash:' + email);
+    }
+    LS.set('sai-owner', email);
+
+    /* xotiradagi qiymatlarni ham yangi akkauntnikiga almashtiramiz */
+    allTasks = LS.get('sai-alltasks', []); history = LS.get('sai-history', []); userInfo = LS.get('sai-user', {});
+    chatLog = LS.get('sai-chat', []); cards = LS.get('sai-cards', []); xp = LS.get('sai-xp', 0); earned = LS.get('sai-badges', []);
+    coins = LS.get('sai-coins', 0); myClub = LS.get('sai-club', null); subjStats = LS.get('sai-subjects', {});
+    myUsername = LS.get('sai-username', ''); myBio = LS.get('sai-bio', ''); myAvatar = LS.get('sai-avatar', '');
+    try { renderTasks(); renderChat(); renderCards(); renderSubjects(); paintUser(); paintCoins(); } catch (err) { }
+  }
+
   /* ---- 2-band: Chiqish va akkauntni ALMASHTIRISH ---- */
   function exForgetGoogle() {
     try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch (err) { }
@@ -1655,10 +1704,11 @@
 
   window.exLogout = function () {
     var msg = L(
-      'Hisobdan chiqasizmi?\n\nBu qurilmadagi vazifa, kartochka va XP o\u2019chmaydi — ular brauzerda qoladi. Qayta kirsangiz hammasi joyida bo\u2019ladi.',
-      'Sign out?\n\nTasks, cards and XP on this device are NOT deleted — they stay in the browser. Everything will be here when you sign back in.'
+      'Hisobdan chiqasizmi?\n\nVazifa, chat, kartochka va XP shu akkaunt uchun saqlab qo\u2019yiladi. Qayta kirsangiz hammasi qaytadi.',
+      'Sign out?\n\nTasks, chat, cards and XP are kept for this account. They come back when you sign in again.'
     );
     if (!confirm(msg)) return;
+    stashAccount();
     exForgetGoogle();
     localStorage.removeItem('sai-user-info');
     localStorage.removeItem('sai-user');
@@ -1669,10 +1719,11 @@
   /* Akkauntni almashtirish — chiqib, darhol Google tanlash oynasini ochadi */
   window.exSwitchAccount = function () {
     var msg = L(
-      'Boshqa Google hisobiga o\u2019tasizmi?\n\nJoriy hisobdan chiqasiz va Google hisob tanlash oynasi ochiladi. Bu qurilmadagi ma\u2019lumotlar o\u2019chmaydi.',
-      'Switch to another Google account?\n\nYou will be signed out and Google will ask which account to use. Data on this device is not deleted.'
+      'Boshqa Google hisobiga o\u2019tasizmi?\n\nJoriy hisobdan chiqasiz va Google hisob tanlash oynasi ochiladi. Har bir akkauntning ma\u2019lumoti alohida saqlanadi.',
+      'Switch to another Google account?\n\nYou will be signed out and Google will ask which account to use. Each account keeps its own data.'
     );
     if (!confirm(msg)) return;
+    stashAccount();
     exForgetGoogle();
     localStorage.removeItem('sai-user-info');
     localStorage.removeItem('sai-user');
