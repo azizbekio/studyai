@@ -320,6 +320,15 @@ tr:last-child td{border:none}
   .authcol{flex:1;border-left:0;border-top:1px solid var(--border);border-radius:28px 28px 0 0;padding:24px 22px 36px;align-items:flex-start}
 }
 @media(max-width:520px){.day-facts{width:100%}.day-fact{flex:1}.seg{padding:0 4px;font-size:0}}
+.carry-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.carry-item:last-child{border-bottom:0}
+.carry-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.carry-item .btn{flex:none;width:auto}
+.arch-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13.5px;overflow-wrap:anywhere}
+.arch-row span:last-child{flex:none;color:var(--text2)}
+.arch-row .arch-done{color:var(--done)}
+.arch-row .arch-half{color:var(--half)}
+#carryBox[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -480,6 +489,9 @@ tr:last-child td{border:none}
     <button class="chip" data-f="undone" onclick="setTaskFilter('undone',this)" data-i18n="s.undone">Bajarilmadi</button>
   </div>
   <div id="tasksList"></div>
+  <div class="card" id="carryBox" hidden><div class="card-title"><span data-i18n="today.carry">Oldingi kunlardan qolgan</span> <span id="carryCount"></span></div>
+    <div id="carryList"></div></div>
+  <button class="btn btn-ghost btn-sm" onclick="openTaskArchive()" data-i18n="today.archive">Oldingi vazifalarni ko'rish</button>
   </div>
   <div>
   <div class="card">
@@ -687,6 +699,7 @@ tr:last-child td{border:none}
     <button class="chip" onclick="filterHistory('ideal-plan',this)" data-i18n="plan.t2">Ideal reja</button>
     <button class="chip" onclick="filterHistory('daily',this)" data-i18n="today.aibox">Kunlik jadval</button>
     <button class="chip" onclick="filterHistory('quiz',this)" data-i18n="learn.tab1">Test</button>
+    <button class="chip" id="archiveChip" onclick="filterHistory('tasks',this)" data-i18n="hist.tasks">Vazifalar</button>
   </div>
   <div id="historyList"></div>
 </section>
@@ -750,11 +763,8 @@ tr:last-child td{border:none}
       <button class="btn btn-ghost btn-sm" onclick="cloudPush()" data-i18n="set.push">Bulutga saqlash</button>
       <button class="btn btn-ghost btn-sm" onclick="cloudPull()" data-i18n="set.pull">Bulutdan yuklash</button>
     </div>
-    <div class="hint" data-i18n="set.cloudhint">Google bilan kirgan bo'lsangiz, boshqa qurilmada ham shu ma'lumotni ochasiz.</div></div>
-
-  <div class="card"><div class="card-title" data-i18n="set.ai">AI holati</div>
-    <div id="aiStatus" style="font-size:13.5px;color:var(--text2)" data-i18n="set.aiunknown">Tekshirilmagan</div>
-    <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="pingAI()" data-i18n="set.aicheck">Ulanishni tekshirish</button></div>
+    <div class="hint" data-i18n="set.cloudhint">Google bilan kirgan bo'lsangiz, boshqa qurilmada ham shu ma'lumotni ochasiz.</div>
+    <div class="hint" data-i18n="set.privacy">Google bilan kirsangiz, vazifa va kartochkalaringiz nusxasi yo'qolmasligi uchun serverda saqlanadi.</div></div>
 
   <div class="card"><div class="card-title" data-i18n="set.data">Ma'lumotlar</div>
     <div style="display:flex;gap:9px;flex-wrap:wrap">
@@ -821,14 +831,14 @@ const I18N = {
   'stats.record':'Record','stats.badges':'Badges','stats.activity':'Activity','stats.pct':'Completion rate','stats.table':'Daily log',
   'stats.ai':'AI review','stats.aibtn':'Get weekly review',
   'th.date':'Date','th.all':'Total','th.pct':'Rate',
-  'hist.h':'History','hist.sub':'Saved analyses, plans and quizzes.','hist.search':'Search…',
+  'hist.h':'History','hist.tasks':'Tasks','today.carry':'Left from earlier days','today.archive':'See past tasks','set.privacy':'If you sign in with Google, a copy of your tasks and cards is kept on the server so it is not lost.','hist.sub':'Saved analyses, plans and quizzes.','hist.search':'Search…',
   'about.h':'About','about.sub':'What StudyAI does, how it is built and who made it.','about.share':'Share with a friend',
   'about.dev':'Developer','about.stack':'Tech stack','about.what':'Summary',
   'about.text':'StudyAI is an AI-assisted study platform for students: daily tasks, an AI mentor, self-testing quizzes, spaced-repetition flashcards, statistics, streaks and levels. Data lives on your device; cloud backup is optional.',
   'set.h':'Settings','set.sub':'Profile, appearance, language and data.','set.lang':'Language','set.langhint':'The AI replies in the selected language.',
   'set.theme':'Appearance','set.blue':'Lapis','set.dark':'Dark','set.light':'Light','set.profile':'Profile','set.target':'Daily hour goal',
   'set.cloud':'Cloud backup','set.push':'Save to cloud','set.pull':'Load from cloud','set.cloudhint':'Signed in with Google? Open the same data on any device.',
-  'set.ai':'AI status','set.aiunknown':'Not checked','set.aicheck':'Check connection','set.data':'Data','set.export':'Download backup',
+  'set.data':'Data','set.export':'Download backup',
   'set.import':'Restore from backup','set.danger':'Danger zone','set.wipe':'Delete all data',
   'btn.save':'Save','btn.copy':'Copy','btn.clear':'Clear','btn.close':'Close'
  }
@@ -1003,11 +1013,6 @@ function parseJSONBlock(text){
   if (isFinite(i) && i > 0) t = t.slice(i);
   return JSON.parse(t);
 }
-async function pingAI(){
-  $('aiStatus').textContent = '…';
-  try{ await callAI('Reply with one word: OK', {max_tokens:300}); $('aiStatus').innerHTML='<span style="color:var(--done)">OK</span>'; }
-  catch(e){ $('aiStatus').innerHTML='<span style="color:var(--undone)">'+esc(e.message)+'</span>'; }
-}
 
 /* ==================== XP / BADGES ==================== */
 const LEVELS = ['Yangi boshlovchi','Izlanuvchi','Mustahkamlovchi','Barqaror','Tajribali','Ustoz','Chempion'];
@@ -1096,6 +1101,7 @@ function setStatus(id, status){
   const t = allTasks.find(x=>x.id===id); if (!t) return;
   const was = t.status;
   t.status = (was===status) ? 'pending' : status;
+  t.u = Date.now();
   if (was!=='done' && t.status==='done') addXP(10);
   if (was!=='half' && t.status==='half') addXP(5);
   save(); renderTasks();
@@ -1103,15 +1109,17 @@ function setStatus(id, status){
 }
 function deleteTask(id){
   const t = allTasks.find(x=>x.id===id);
-  allTasks = allTasks.filter(x=>x.id!==id); save(); renderTasks();
+  allTasks = allTasks.filter(x=>x.id!==id); markDeleted(id); save(); renderTasks();
   const el = toast(s('deleted'));
   if (el && t){ el.style.pointerEvents='auto'; el.style.cursor='pointer';
-    el.onclick = () => { allTasks.unshift(t); save(); renderTasks(); el.remove(); }; }
+    el.onclick = () => { t.u = Date.now(); allTasks.unshift(t); save(); renderTasks(); el.remove(); }; }
 }
 function setTaskFilter(f, el){
   taskFilter=f; document.querySelectorAll('[data-f]').forEach(c=>c.classList.toggle('active', c===el)); renderTasks();
 }
 function save(){ LS.set('sai-alltasks', allTasks); queueSync(); }
+/* O'chirilgan narsaning belgisi: serverdagi nusxadan ham o'chishi uchun */
+function markDeleted(id){ const d = LS.get('sai-deleted', {}); d[id] = Date.now(); LS.set('sai-deleted', d); }
 function renderTasks(){
   const today = allTasks.filter(t=>t.dateKey===todayKey());
   const shown = taskFilter==='all' ? today : today.filter(t=>t.status===taskFilter);
@@ -1135,26 +1143,65 @@ function renderTasks(){
   $('progPct').textContent = pct+'%'; $('progBar').style.width = pct+'%';
   $('cDone').textContent=done; $('cHalf').textContent=half; $('cUndone').textContent=undone;
   $('cHours').textContent = hours ? (Math.round(hours*10)/10) : 0;
+  renderCarry();
   renderDay();
+}
+
+/* ==================== OLDINGI KUNLARDAN QOLGAN ISHLAR ==================== */
+/* Eski vazifa o'z sanasida qoladi (statistika o'zgarmaydi). "Bugunga olish"
+   bugungi kunga nusxa qo'shadi, eskisi esa faqat arxivda ko'rinadi. */
+function carried(){
+  const now = todayKey();
+  return allTasks.filter(t => t.dateKey && t.dateKey < now && t.status!=='done' && !t.moved && !t.dropped)
+    .sort((a,b) => b.dateKey.localeCompare(a.dateKey));
+}
+function dayLabel(key){
+  const y = new Date(); y.setDate(y.getDate()-1);
+  if (key === dkey(y)) return lang==='en' ? 'Yesterday' : 'Kecha';
+  return key.split('-').reverse().join('.');
+}
+let carryAll = false;
+function renderCarry(){
+  const list = carried(), en = lang==='en';
+  $('carryBox').hidden = !list.length;
+  $('carryCount').textContent = '('+list.length+')';
+  const shown = carryAll ? list : list.slice(0,5);
+  $('carryList').innerHTML = shown.map(t =>
+    '<div class="carry-item"><div class="carry-text"><div class="task-title">'+esc(t.name)+'</div><div class="task-meta">'+
+    esc([dayLabel(t.dateKey), t.hours?t.hours+'h':''].filter(Boolean).join(' · '))+'</div></div>'+
+    '<button class="btn btn-gold btn-sm" onclick="carryToToday('+Number(t.id)+')">'+(en?'Move to today':'Bugunga olish')+'</button>'+
+    '<button class="icon-btn" aria-label="'+(en?'Dismiss':'Kerak emas')+'" title="'+(en?'Dismiss':'Kerak emas')+'" onclick="dropCarried('+Number(t.id)+')"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>'
+  ).join('') + (list.length>5 ? '<button class="btn btn-ghost btn-sm" onclick="carryAll=!carryAll;renderCarry()">'+
+    (carryAll ? (en?'Show less':'Yig\u2018ish') : (en?'Show all':'Hammasini ko\u2018rsatish'))+'</button>' : '');
+}
+function carryToToday(id){
+  const t = allTasks.find(x=>x.id===id); if (!t || t.moved) return;
+  t.moved = true; t.u = Date.now();
+  allTasks.unshift({ id:Date.now(), name:t.name, hours:t.hours, note:t.note, status:'pending',
+    dateKey:todayKey(), date:new Date().toLocaleDateString('uz-UZ'), u:Date.now() });
+  save(); renderTasks(); toast(s('added'),'ok');
+}
+function dropCarried(id){
+  const t = allTasks.find(x=>x.id===id); if (!t) return;
+  t.dropped = true; t.u = Date.now(); save(); renderTasks();
+  toast(lang==='en'?'Kept in History':'Tarixda saqlandi');
+}
+function openTaskArchive(){
+  go('history'); const chip = $('archiveChip'); if (chip) filterHistory('tasks', chip);
 }
 
 /* ==================== KUN CHIZIG'I ==================== */
 function renderDay(){
   const today = allTasks.filter(t=>t.dateKey===todayKey());
   const en = lang==='en';
-  const target = Number(userInfo.target) || 3;
   const planned = Math.round(today.reduce((a,t)=>a+(t.hours||0),0)*10)/10;
   $('dayHours').textContent = planned;
-  $('dayTarget').textContent = en ? 'hours planned, daily goal ' + target : 'soat rejalandi, kunlik maqsad ' + target;
+  $('dayTarget').textContent = en ? 'hours planned' : 'soat rejalandi';
   let line = today.slice().reverse().map(t =>
     '<button type="button" class="seg '+(t.status!=='pending'?t.status:'')+'" style="--h:'+(Number(t.hours)||1)+'" title="'+esc(t.name)+'" aria-label="'+esc(t.name)+'" onclick="showTask('+Number(t.id)+')">'+esc(t.name)+'</button>').join('');
-  const free = Math.round((target - planned)*10)/10;
-  if (free > 0) line += '<div class="seg free" style="--h:'+free+'"></div>';
+  if (!today.length) line = '<div class="seg free" style="--h:1"></div>';
   $('dayLine').innerHTML = line;
-  $('dayNote').textContent = !today.length ? (en?'Add a task and it will fill your day.':"Vazifa qo\u2019shing \u2014 u kuningizdan joy oladi.")
-    : free > 0 ? (en? free+' hours still free.' : 'Yana '+free+' soat bo\u2019sh.')
-    : free < 0 ? (en? (-free)+' hours over your goal. Change the goal in Settings.' : 'Maqsaddan '+(-free)+' soat ko\u2019p. Maqsadni Sozlamalarda o\u2018zgartirasiz.')
-    : (en?'Your daily goal is fully planned.':"Kunlik maqsad to\u2019liq rejalandi.");
+  $('dayNote').textContent = today.length ? '' : (en?'Add a task and it will fill your day.':"Vazifa qo\u2019shing \u2014 u kuningizdan joy oladi.");
   $('dayStreak').textContent = calcStreak().streak;
   $('dayXp').textContent = xp;
 }
@@ -1420,7 +1467,7 @@ function gradeCard(g){
   else curCard.box = Math.min(STEP.length-1, curCard.box+1);
   const days = STEP[curCard.box] || 0;
   const d = new Date(); d.setDate(d.getDate() + (g===0 ? 0 : Math.max(days,1)));
-  curCard.due = g===0 ? todayKey() : dkey(d);
+  curCard.due = g===0 ? todayKey() : dkey(d); curCard.u = Date.now();
   if (g===0){ // bugun oxiriga surish
     cards = cards.filter(c=>c.id!==curCard.id); cards.push(curCard);
   }
@@ -1430,7 +1477,7 @@ function dropCard(id){
   const targetId = id || (curCard && curCard.id);
   if (!targetId) return;
   if (!confirm(lang==='en'?'Delete this card?':'Bu kartochkani o\u2019chirmoqchimisiz?')) return;
-  cards = cards.filter(c=>c.id!==targetId);
+  cards = cards.filter(c=>c.id!==targetId); markDeleted(targetId);
   LS.set('sai-cards',cards); renderCards(); queueSync();
 }
 function editCard(id){
@@ -1439,7 +1486,7 @@ function editCard(id){
   if (f===null) return;
   const b = prompt(lang==='en'?'Answer / back side:':'Javob (orqa tomoni):', c.back);
   if (b===null) return;
-  c.front = f.trim() || c.front; c.back = b.trim() || c.back;
+  c.front = f.trim() || c.front; c.back = b.trim() || c.back; c.u = Date.now();
   LS.set('sai-cards', cards); renderCards(); renderAllCards(); toast(s('saved'),'ok'); queueSync();
 }
 function cardStageLabel(c){
@@ -1577,6 +1624,7 @@ function filterHistory(f,el){
 }
 function renderHistory(){
   const q=($('historySearch').value||'').toLowerCase();
+  if (histFilter==='tasks'){ renderTaskArchive(q); return; }
   let list=history.filter(h=>histFilter==='all'||h.type===histFilter);
   if (q) list=list.filter(h=>((h.goal||'')+' '+(h.result||'')).toLowerCase().includes(q));
   const names={analysis:T('plan.t1'),'ideal-plan':T('plan.t2'),daily:T('today.aibox'),quiz:T('learn.tab1')};
@@ -1588,7 +1636,20 @@ function renderHistory(){
     '<button class="btn btn-danger btn-sm" onclick="deleteHistory('+h.id+')">&#10005;</button></div></div>'
   ).join('') : '<div class="empty"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-library"/></svg></div><div>—</div></div>';
 }
-function deleteHistory(id){ history=history.filter(h=>h.id!=id); LS.set('sai-history',history); renderHistory(); }
+function renderTaskArchive(q){
+  const en = lang==='en', now = todayKey();
+  const past = allTasks.filter(t => t.dateKey && t.dateKey < now && (!q || ((t.name||'')+' '+(t.note||'')).toLowerCase().includes(q)))
+    .sort((a,b) => b.dateKey.localeCompare(a.dateKey));
+  const label = { done:T('s.done'), half:T('s.half'), undone:T('s.undone'), pending:T('s.undone') };
+  const days = {}; past.forEach(t => (days[t.dateKey] = days[t.dateKey] || []).push(t));
+  $('historyList').innerHTML = past.length ? Object.keys(days).map(k =>
+    '<div class="history-item"><div class="history-date">'+esc(dayLabel(k))+'</div>'+
+    days[k].map(t => '<div class="arch-row"><span>'+esc(t.name)+'</span><span class="arch-'+(t.status==='pending'?'undone':esc(t.status))+'">'+
+      (t.moved ? (en?'Moved':'Ko\u2018chirilgan') : esc(label[t.status]||''))+'</span></div>').join('')+'</div>'
+  ).join('') : '<div class="empty"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-list"/></svg></div><div>'+
+    (en?'Past tasks will appear here.':'O\u2018tgan kunlar vazifalari shu yerda chiqadi.')+'</div></div>';
+}
+function deleteHistory(id){ history=history.filter(h=>h.id!=id); markDeleted(id); LS.set('sai-history',history); renderHistory(); queueSync(); }
 function openModal(id){
   const h=history.find(x=>x.id==id); if(!h) return;
   $('modalTitle').textContent=h.goal||''; $('modalContent').innerHTML=md(h.result||''); $('modal').classList.add('open'); document.querySelector('.modal-close').focus();
@@ -1620,40 +1681,46 @@ function resetTimer(){ clearInterval(tRun); tRun=null; tBreak=false; tTotal=tSec
 
 /* ==================== CLOUD SYNC ==================== */
 let syncTimer=null;
-function snapshot(){ return { tasks:allTasks, history, user:userInfo, cards, xp, badges:earned, best:LS.get('sai-best-streak',0) }; }
+function snapshot(){ return { tasks:allTasks, history, user:userInfo, cards, xp, badges:earned, best:LS.get('sai-best-streak',0), deleted:LS.get('sai-deleted',{}) }; }
 function queueSync(){
   if (!userInfo.email) return;
   clearTimeout(syncTimer);
-  syncTimer = setTimeout(()=>cloudPush(true), 6000);
+  syncTimer = setTimeout(()=>syncCloud(true), 6000);
 }
-async function cloudPush(silent){
-  if (!userInfo.email){ if(!silent) toast(s('cloudOff'),'err'); return; }
+/* Bitta amal: qurilmadagi ma'lumot yuboriladi, server uni saqlangan nusxa
+   bilan BIRLASHTIRADI va natijani qaytaradi. Hech narsa ustidan yozilmaydi. */
+async function syncCloud(silent, okMsg){
+  const email = userInfo.email;
+  if (!email){ if(!silent) toast(s('cloudOff'),'err'); return; }
   try{
+    const sent = JSON.stringify(snapshot());
     const r = await fetch('/api/sync',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({email:userInfo.email,data:snapshot()})});
+      body:'{"data":'+sent+'}'});
     const d = await r.json();
     if (d.error) throw new Error(d.error.message);
+    if (userInfo.email !== email) return;                       // akkaunt almashgan
+    if (d.data){
+      if (JSON.stringify(snapshot()) !== sent){ queueSync(); return; }  // shu orada o'zgardi
+      applyCloud(d.data);
+    }
     localStorage.setItem('sai-synced', String(Date.now()));
-    if (!silent){ toast(s('pushed'),'ok'); paintSync(); }
+    paintSync(); if (!silent) toast(okMsg || s('pushed'),'ok');
   }catch(e){ if(!silent) toast(e.message,'err'); }
 }
-async function cloudPull(){
-  if (!userInfo.email){ toast(s('cloudOff'),'err'); return; }
-  try{
-    const r = await fetch('/api/sync?email='+encodeURIComponent(userInfo.email));
-    const d = await r.json();
-    if (d.error) throw new Error(d.error.message);
-    if (!d.data){ toast(s('nothing'),'err'); return; }
-    const x = d.data;
-    if (Array.isArray(x.tasks)) { allTasks=x.tasks; LS.set('sai-alltasks',allTasks); }
-    if (Array.isArray(x.history)) { history=x.history; LS.set('sai-history',history); }
-    if (Array.isArray(x.cards)) { cards=x.cards; LS.set('sai-cards',cards); }
-    if (typeof x.xp==='number'){ xp=x.xp; LS.set('sai-xp',xp); }
-    if (Array.isArray(x.badges)){ earned=x.badges; LS.set('sai-badges',earned); }
-    if (x.user){ userInfo={...userInfo,...x.user}; LS.set('sai-user',userInfo); }
-    paintUser(); renderTasks(); renderCards(); toast(s('pulled'),'ok'); paintSync();
-  }catch(e){ toast(e.message,'err'); }
+function applyCloud(x){
+  const before = JSON.stringify(snapshot());
+  if (Array.isArray(x.tasks)) { allTasks=x.tasks; LS.set('sai-alltasks',allTasks); }
+  if (Array.isArray(x.history)) { history=x.history; LS.set('sai-history',history); }
+  if (Array.isArray(x.cards)) { cards=x.cards; LS.set('sai-cards',cards); }
+  if (typeof x.xp==='number'){ xp=x.xp; LS.set('sai-xp',xp); }
+  if (Array.isArray(x.badges)){ earned=x.badges; LS.set('sai-badges',earned); }
+  if (typeof x.best==='number') LS.set('sai-best-streak', x.best);
+  if (x.user){ userInfo={...userInfo,...x.user,email:userInfo.email}; LS.set('sai-user',userInfo); }
+  if (x.deleted) LS.set('sai-deleted', x.deleted);
+  if (JSON.stringify(snapshot()) !== before){ paintUser(); renderTasks(); renderCards(); }
 }
+function cloudPush(silent){ return syncCloud(silent === true); }
+function cloudPull(silent){ return syncCloud(silent === true, s('pulled')); }
 function paintSync(){
   const at = localStorage.getItem('sai-synced');
   $('syncInfo').textContent = !userInfo.email ? s('cloudOff')
@@ -1692,7 +1759,7 @@ function exportData(){
   a.download='studyai-backup-'+todayKey()+'.json'; a.click(); toast(s('saved'),'ok');
 }
 function safeItems(list){
-  return list.filter(i => i && typeof i === 'object').map((i, n) => ({ ...i, id: Number(i.id) || Date.now() + n }));
+  return list.filter(i => i && typeof i === 'object').map((i, n) => ({ ...i, id: Number(i.id) || Date.now() + n, u: Date.now() }));
 }
 function importData(input){
   const f=input.files[0]; if(!f) return;
@@ -1704,7 +1771,7 @@ function importData(input){
       if(Array.isArray(d.cards)){cards=safeItems(d.cards);LS.set('sai-cards',cards);}
       if(typeof d.xp==='number'){xp=d.xp;LS.set('sai-xp',xp);}
       if(d.user){userInfo=d.user;LS.set('sai-user',userInfo);}
-      paintUser(); renderTasks(); renderCards(); toast(s('saved'),'ok');
+      paintUser(); renderTasks(); renderCards(); toast(s('saved'),'ok'); queueSync();
     }catch(e){ toast('—','err'); } };
   r.readAsText(f); input.value='';
 }
@@ -1748,7 +1815,7 @@ function completeRegistration(){
     body:JSON.stringify({name,surname:profile.surname,birth:profile.age+' yosh',email:profile.email,picture:profile.picture,lang})}).catch(()=>{});
   $('landing').style.display='none'; paintUser();
   track('sign_up', { method: googleUserData ? 'google' : 'guest' });
-  if (userInfo.email) cloudPull();
+  if (userInfo.email) cloudPull(true);
   toast((lang==='en'?'Welcome, ':'Xush kelibsiz, ')+name+'!','ok');
 }
 
@@ -1791,7 +1858,10 @@ window.addEventListener('load', () => { a11y(); renderDay(); });
   paintUser(); renderTasks(); renderChat(); renderCards(); paintTimer(); paintSync(); checkBadges();
   const h=location.hash.slice(1); if (h && $('page-'+h)) go(h);
   document.addEventListener('keydown', e => { if (e.key==='Escape'){ closeModal(); closeSidebar(); } });
-  if (userInfo.email) setTimeout(()=>cloudPull(), 800);
+  if (userInfo.email) setTimeout(()=>cloudPull(true), 800);
+  /* ilova ochiq qolib, yangi kun boshlansa: bugungi ro'yxat yangilanadi */
+  const openedDay = todayKey();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && todayKey() !== openedDay) location.reload(); });
 })();
 </script>
 <script src="/studyai-extra.js"></script>

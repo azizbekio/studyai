@@ -16,6 +16,55 @@ async function sb(path, opts) {
   return r;
 }
 
+/* Foydalanuvchilar ma'lumotining zaxirasi (Upstash). Faqat admin paroli bilan. */
+async function redis(cmd) {
+  const r = await fetch(process.env.UPSTASH_REDIS_REST_URL + "/" + cmd.map(encodeURIComponent).join("/"), {
+    headers: { Authorization: "Bearer " + process.env.UPSTASH_REDIS_REST_TOKEN }
+  });
+  const d = await r.json();
+  if (d.error) throw new Error(d.error);
+  return d.result;
+}
+
+async function backups(req, res, view) {
+  res.setHeader("Cache-Control", "no-store");
+  if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) {
+    return res.status(200).json({ error: { message: "Zaxira ombori ulanmagan: Vercel'da UPSTASH_REDIS_REST_URL va UPSTASH_REDIS_REST_TOKEN yo'q. Hozir ma'lumot faqat foydalanuvchining o'z qurilmasida turibdi." } });
+  }
+  const read = async key => JSON.parse((await redis(["GET", key])) || "null");
+
+  if (view === "backup") {
+    const email = String(req.query.email || "").toLowerCase();
+    return res.status(200).json({ ok: true, email, data: await read("studyai:" + email) });
+  }
+
+  let cursor = "0", keys = [];
+  do {
+    const [next, found] = await redis(["SCAN", cursor, "MATCH", "studyai:*", "COUNT", "200"]);
+    cursor = String(next);
+    keys.push(...found);
+  } while (cursor !== "0");
+  keys = Array.from(new Set(keys));
+
+  const rows = [];
+  for (let i = 0; i < keys.length; i += 20) {
+    rows.push(...await Promise.all(keys.slice(i, i + 20).map(async key => {
+      const d = (await read(key)) || {};
+      return {
+        email: key.slice("studyai:".length),
+        name: (d.user && d.user.name) || "",
+        tasks: (d.tasks || []).length,
+        done: (d.tasks || []).filter(t => t.status === "done").length,
+        cards: (d.cards || []).length,
+        xp: d.xp || 0,
+        updated: d.updated || 0
+      };
+    })));
+  }
+  rows.sort((a, b) => b.updated - a.updated);
+  return res.status(200).json({ ok: true, total: rows.length, backups: rows });
+}
+
 export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: { message: "Faqat GET" } });
   if (!SB_URL || !SB_KEY) return res.status(200).json({ error: { message: "Baza ulanmagan (Supabase env yo'q)" } });
@@ -23,7 +72,7 @@ export default async function handler(req, res) {
   const ip = (req.headers["x-forwarded-for"] || "unknown").split(",")[0].trim();
   /* Parol URL'da emas, sarlavhada keladi: URL server jurnallariga yozilib qoladi */
   const key = req.headers["x-admin-key"];
-  const view = req.query.view === "activity" ? "activity" : "users";
+  const view = ["activity", "backups", "backup"].includes(req.query.view) ? req.query.view : "users";
 
   try {
     const cur = await sb("/rest/v1/studyai_admin_attempts?ip=eq." + encodeURIComponent(ip) + "&select=*").then(r => r.json());
@@ -49,6 +98,8 @@ export default async function handler(req, res) {
     }
 
     if (row) await sb("/rest/v1/studyai_admin_attempts?ip=eq." + encodeURIComponent(ip), { method: "DELETE" });
+
+    if (view === "backups" || view === "backup") return backups(req, res, view);
 
     if (view === "activity") {
       const r = await sb("/rest/v1/studyai_activity?select=*&order=created_at.desc&limit=200");

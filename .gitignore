@@ -1,0 +1,5 @@
+# shaxsiy ma'lumot va maxfiy kalitlar GitHub'ga chiqmasin
+studyai-backup-*.json
+*backup*.json
+.env
+.env*

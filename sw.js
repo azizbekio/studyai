@@ -5,7 +5,7 @@
    siz yangi funksiyalarni (username, xabarlar, klub qidiruvi…)
    deploy qilsangiz ham, telefoningizda ESKI fayl ochilaverardi. */
 
-const CACHE = 'studyai-v15';
+const CACHE = 'studyai-v16';
 const SHELL = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png', '/studyai-extra.js',
   'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js'];
 

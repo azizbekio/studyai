@@ -38,6 +38,7 @@ tr:hover td{background:var(--surface)}
   <div style="margin-top:18px">
     <span class="tab active" id="tab-users" onclick="switchTab('users')">Foydalanuvchilar</span>
     <span class="tab" id="tab-activity" onclick="switchTab('activity')">So'nggi faoliyat</span>
+    <span class="tab" id="tab-backups" onclick="switchTab('backups')">Saqlangan ma'lumotlar</span>
   </div>
   <div id="activityFilters" style="display:none;margin-top:10px">
     <span class="tab active" data-f="all" onclick="setFilter('all',this)">Hammasi</span>
@@ -59,6 +60,7 @@ function switchTab(v){
   currentView = v;
   document.getElementById('tab-users').classList.toggle('active', v==='users');
   document.getElementById('tab-activity').classList.toggle('active', v==='activity');
+  document.getElementById('tab-backups').classList.toggle('active', v==='backups');
   document.getElementById('activityFilters').style.display = v==='activity' ? 'block' : 'none';
   load();
 }
@@ -72,6 +74,18 @@ function setFilter(f, el){
 
 /* Foydalanuvchi yozgan har qanday matn HTML bo'lib ishlamasligi uchun */
 function esc(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* Bitta foydalanuvchi ma'lumotini fayl qilib olish. Fayl ichida shaxsiy
+   ma'lumot bor: uni GitHub'ga yoki ochiq joyga qo'ymang. */
+async function download1(email){
+  const r = await fetch('/api/admin?view=backup&email=' + encodeURIComponent(email), { headers: { 'x-admin-key': document.getElementById('key').value.trim() } });
+  const d = await r.json();
+  if (d.error || !d.data){ document.getElementById('err').textContent = d.error ? d.error.message : 'Ma\u2019lumot topilmadi'; return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(d.data, null, 2)], { type:'application/json' }));
+  a.download = 'studyai-backup-' + email.replace(/[^a-z0-9]+/gi, '-') + '.json';
+  a.click();
+}
 
 async function load(){
   const key = document.getElementById('key').value.trim();
@@ -96,6 +110,16 @@ async function load(){
       document.getElementById('tableWrap').innerHTML = d.users.length ?
         '<table><thead><tr><th>Ism</th><th>Email</th><th>Yosh</th><th>Til</th><th>Ro\u2019yxatdan o\u2019tgan</th></tr></thead><tbody>' + rows + '</tbody></table>'
         : '<div class="sub" style="margin-top:16px">Hali hech kim ro\u2019yxatdan o\u2019tmagan.</div>';
+    } else if (currentView === 'backups'){
+      document.getElementById('stat').innerHTML = '<span class="stat">' + d.total + '</span> foydalanuvchining ma\u2019lumoti saqlangan';
+      const rows = d.backups.map(u => '<tr>' +
+        '<td>' + esc(u.name||'—') + '</td><td>' + esc(u.email) + '</td>' +
+        '<td>' + esc(u.done) + ' / ' + esc(u.tasks) + '</td><td>' + esc(u.cards) + '</td><td>' + esc(u.xp) + '</td>' +
+        '<td>' + (u.updated ? new Date(u.updated).toLocaleString() : '—') + '</td>' +
+        '<td><button data-email="' + esc(u.email) + '" onclick="download1(this.dataset.email)">Yuklab olish</button></td></tr>').join('');
+      document.getElementById('tableWrap').innerHTML = d.backups.length ?
+        '<div style="overflow-x:auto"><table><thead><tr><th>Ism</th><th>Email</th><th>Bajarilgan</th><th>Kartochka</th><th>XP</th><th>Oxirgi saqlash</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+        : '<div class="sub" style="margin-top:16px">Hali hech kimning ma\u2019lumoti saqlanmagan.</div>';
     } else {
       document.getElementById('stat').innerHTML = '<span class="stat">' + d.total + '</span> so\u2019nggi harakat (oxirgi 200 tasi)';
       const labels = { chat_message:'Chat', quiz_complete:'Test', task_add:'Vazifa qo\u2019shildi', task_status:'Vazifa holati', plan_analysis:'Tahlil', plan_ideal:'Ideal reja' };

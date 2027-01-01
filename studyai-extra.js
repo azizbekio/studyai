@@ -208,7 +208,7 @@
 
     var land = q('landing'); if (land) land.style.display = 'none';
     try { paintUser(); paintCoins(); paintMyAvatar(); paintAccWho(); } catch (err) { }
-    try { if (userInfo.email) cloudPull(); } catch (err) { }
+    try { if (userInfo.email) cloudPull(true); } catch (err) { }
     toast(L('Xush kelibsiz, ', 'Welcome back, ') + (userInfo.name || '') + '! @' + (myUsername || ''), 'ok');
   }
 
@@ -505,6 +505,7 @@
     else { box = Math.min(STEP.length - 1, box + 1); days = Math.max(1, STEP[box] || 1); }
 
     curCard.box = box;
+    curCard.u = Date.now();
     if (g === 0) {
       curCard.due = todayKey();
       cards = cards.filter(function (c) { return c.id !== curCard.id; });
@@ -1652,7 +1653,7 @@
   /* ---- Har bir akkauntning ma'lumoti ALOHIDA saqlanadi ----
      Hisobdan chiqilganda vazifa, chat, kartochka va XP shu email nomi
      ostida chetga olib qo'yiladi; o'sha email bilan kirilganda qaytadi. */
-  var ACCOUNT_KEYS = ['sai-alltasks', 'sai-history', 'sai-user', 'sai-chat', 'sai-cards', 'sai-xp', 'sai-badges',
+  var ACCOUNT_KEYS = ['sai-alltasks', 'sai-deleted', 'sai-history', 'sai-user', 'sai-chat', 'sai-cards', 'sai-xp', 'sai-badges',
     'sai-best-streak', 'sai-quizcount', 'sai-coins', 'sai-subjects', 'sai-username', 'sai-bio', 'sai-avatar',
     'sai-club', 'sai-club-seen', 'sai-synced'];
 
@@ -1764,9 +1765,12 @@
     if (!confirm(warn)) return;
 
     toast(L('O\u2019chirilmoqda\u2026', 'Deleting\u2026'));
-    fetch('/api/clubs', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'purge' })
+    clearTimeout(syncTimer);
+    fetch('/api/sync', { method: 'DELETE' }).catch(function () { }).then(function () {
+      return fetch('/api/clubs', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'purge' })
+      });
     }).catch(function () { }).then(function () {
       exForgetGoogle();
       localStorage.clear();
