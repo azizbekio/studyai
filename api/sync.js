@@ -9,8 +9,9 @@
 const { requireUser } = require('./_session');
 const { merge } = require('./_merge');
 
-const U = process.env.UPSTASH_REDIS_REST_URL;
-const T = process.env.UPSTASH_REDIS_REST_TOKEN;
+// Vercel'ning Upstash integratsiyasi KV_* nomlarini yaratadi — ikkalasi ham qabul qilinadi
+const U = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+const T = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 
 async function redis(cmd) {
   const r = await fetch(U + "/" + cmd.map(encodeURIComponent).join("/"), {

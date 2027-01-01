@@ -17,9 +17,11 @@ async function sb(path, opts) {
 }
 
 /* Foydalanuvchilar ma'lumotining zaxirasi (Upstash). Faqat admin paroli bilan. */
+const R_URL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+const R_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 async function redis(cmd) {
-  const r = await fetch(process.env.UPSTASH_REDIS_REST_URL + "/" + cmd.map(encodeURIComponent).join("/"), {
-    headers: { Authorization: "Bearer " + process.env.UPSTASH_REDIS_REST_TOKEN }
+  const r = await fetch(R_URL + "/" + cmd.map(encodeURIComponent).join("/"), {
+    headers: { Authorization: "Bearer " + R_TOKEN }
   });
   const d = await r.json();
   if (d.error) throw new Error(d.error);
@@ -28,7 +30,7 @@ async function redis(cmd) {
 
 async function backups(req, res, view) {
   res.setHeader("Cache-Control", "no-store");
-  if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) {
+  if (!R_URL || !R_TOKEN) {
     return res.status(200).json({ error: { message: "Zaxira ombori ulanmagan: Vercel'da UPSTASH_REDIS_REST_URL va UPSTASH_REDIS_REST_TOKEN yo'q. Hozir ma'lumot faqat foydalanuvchining o'z qurilmasida turibdi." } });
   }
   const read = async key => JSON.parse((await redis(["GET", key])) || "null");
