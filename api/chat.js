@@ -10,13 +10,33 @@ const MODELS = [
 const URL_GROQ = "https://api.groq.com/openai/v1/chat/completions";
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
-  status, headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+  status, headers: { "Content-Type": "application/json" }
 });
 
+/* Tezlik cheklovi: bitta IP daqiqasiga eng ko'pi 20 ta so'rov yuboradi.
+   Hisoblagich funksiya xotirasida turadi, shuning uchun taxminiy himoya. */
+const LIMIT = 20, WINDOW = 60000;
+const hits = new Map();
+function limited(ip) {
+  const now = Date.now();
+  if (hits.size > 5000) hits.clear();
+  let h = hits.get(ip);
+  if (!h || now > h.reset) { h = { n: 0, reset: now + WINDOW }; hits.set(ip, h); }
+  return ++h.n > LIMIT;
+}
+
+/* Boshqa saytlar brauzer orqali bizning AI'dan foydalana olmasin */
+function foreignOrigin(req) {
+  const origin = req.headers.get("origin");
+  if (!origin) return false;
+  try { return new URL(origin).host !== req.headers.get("host"); } catch (e) { return true; }
+}
+
 export default async function handler(req) {
-  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: {
-    "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" } });
   if (req.method !== "POST") return json({ error: { message: "Faqat POST" } }, 405);
+  if (foreignOrigin(req)) return json({ error: { message: "Ruxsat yo'q" } }, 403);
+  const ip = (req.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
+  if (limited(ip)) return json({ error: { message: "Juda tez yuboryapsiz. Bir daqiqadan keyin urinib ko'ring." } }, 429);
 
   const key = process.env.GROQ_API_KEY;
   if (!key) return json({ error: { message: "GROQ_API_KEY topilmadi. Vercel > Settings > Environment Variables." } });
@@ -27,19 +47,21 @@ export default async function handler(req) {
   const { prompt, messages, system, model, max_tokens, temperature, stream, json_mode } = body;
 
   let msgs = Array.isArray(messages) && messages.length
-    ? messages.filter(m => m && m.content).map(m => ({ role: m.role === 'assistant' ? 'assistant' : m.role === 'system' ? 'system' : 'user', content: String(m.content).slice(0, 8000) }))
+    ? messages.slice(-30).filter(m => m && m.content).map(m => ({ role: m.role === 'assistant' ? 'assistant' : m.role === 'system' ? 'system' : 'user', content: String(m.content).slice(0, 8000) }))
     : [{ role: "user", content: String(prompt || "").slice(0, 8000) }];
   if (system) msgs = [{ role: "system", content: String(system).slice(0, 4000) }, ...msgs];
   if (!msgs.length) return json({ error: { message: "Bo'sh so'rov" } });
 
-  const chain = [...new Set([model, process.env.GROQ_MODEL, ...MODELS].filter(Boolean))];
+  /* Brauzer faqat ro'yxatdagi modelni tanlay oladi */
+  const asked = MODELS.includes(model) ? model : null;
+  const chain = [...new Set([asked, process.env.GROQ_MODEL, ...MODELS].filter(Boolean))];
   let lastError = "Noma'lum xato";
 
   for (const m of chain) {
     const payload = {
       model: m,
       messages: msgs,
-      max_tokens: Math.min(Number(max_tokens) || 1400, 8000),
+      max_tokens: Math.min(Number(max_tokens) || 1400, 3000),
       temperature: typeof temperature === "number" ? temperature : 0.7,
       stream: !!stream
     };
@@ -68,8 +90,7 @@ export default async function handler(req) {
         "Content-Type": "text/event-stream; charset=utf-8",
         "Cache-Control": "no-cache, no-transform",
         "Connection": "keep-alive",
-        "X-Model": m,
-        "Access-Control-Allow-Origin": "*"
+        "X-Model": m
       }});
     }
 

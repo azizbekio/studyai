@@ -233,7 +233,7 @@
 
   function paintCoins() {
     var a = q('exCoinBox');
-    if (a) a.innerHTML = '<span style="font-size:14px">&#129689;</span> <b>' + coins + '</b> <span style="color:var(--text3)">' + L('tanga', 'coins') + '</span>';
+    if (a) a.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg> <b>' + coins + '</b> <span style="color:var(--text3)">' + L('tanga', 'coins') + '</span>';
     var b = q('exStatCoins');
     if (b) b.textContent = coins;
   }
@@ -282,13 +282,13 @@
 
   /* ---------- 3. Fanlar ---------- */
   var SUBJECTS = [
-    { id: 'math', ico: '&#128208;', uz: 'Matematika', en: 'Mathematics', t: "Matematika (maktab dasturi): algebra, geometriya, funksiyalar, progressiya, ehtimollik", te: "School mathematics: algebra, geometry, functions, sequences, probability" },
-    { id: 'bio', ico: '&#129516;', uz: 'Biologiya', en: 'Biology', t: "Biologiya (maktab dasturi): hujayra, genetika, odam anatomiyasi, ekologiya, botanika", te: "School biology: cell, genetics, human anatomy, ecology, botany" },
-    { id: 'chem', ico: '&#128300;', uz: 'Kimyo', en: 'Chemistry', t: "Kimyo (maktab dasturi): atom tuzilishi, davriy jadval, reaksiyalar, eritmalar, organik kimyo", te: "School chemistry: atomic structure, periodic table, reactions, solutions, organic chemistry" },
-    { id: 'phys', ico: '&#9889;', uz: 'Fizika', en: 'Physics', t: "Fizika (maktab dasturi): mexanika, issiqlik, elektr, optika, atom fizikasi", te: "School physics: mechanics, thermodynamics, electricity, optics, atomic physics" },
-    { id: 'eng', ico: '&#128172;', uz: 'Ingliz tili', en: 'English', t: "Ingliz tili: grammatika (tenses, articles, prepositions), lug'at, gap tuzilishi", te: "English language: grammar (tenses, articles, prepositions), vocabulary, sentence structure" },
-    { id: 'ielts', ico: '&#127891;', uz: 'IELTS', en: 'IELTS', t: "IELTS: academic vocabulary, reading comprehension, grammar for writing, collocations", te: "IELTS: academic vocabulary, reading comprehension, grammar for writing, collocations" },
-    { id: 'sat', ico: '&#128202;', uz: 'SAT', en: 'SAT', t: "SAT: math (problem solving, data analysis, algebra) and evidence-based reading & writing", te: "SAT: math (problem solving, data analysis, algebra) and evidence-based reading & writing" }
+    { id: 'math', ico: '<svg class="ic" aria-hidden="true"><use href="#i-ruler"/></svg>', uz: 'Matematika', en: 'Mathematics', t: "Matematika (maktab dasturi): algebra, geometriya, funksiyalar, progressiya, ehtimollik", te: "School mathematics: algebra, geometry, functions, sequences, probability" },
+    { id: 'bio', ico: '<svg class="ic" aria-hidden="true"><use href="#i-dna"/></svg>', uz: 'Biologiya', en: 'Biology', t: "Biologiya (maktab dasturi): hujayra, genetika, odam anatomiyasi, ekologiya, botanika", te: "School biology: cell, genetics, human anatomy, ecology, botany" },
+    { id: 'chem', ico: '<svg class="ic" aria-hidden="true"><use href="#i-flask-conical"/></svg>', uz: 'Kimyo', en: 'Chemistry', t: "Kimyo (maktab dasturi): atom tuzilishi, davriy jadval, reaksiyalar, eritmalar, organik kimyo", te: "School chemistry: atomic structure, periodic table, reactions, solutions, organic chemistry" },
+    { id: 'phys', ico: '<svg class="ic" aria-hidden="true"><use href="#i-atom"/></svg>', uz: 'Fizika', en: 'Physics', t: "Fizika (maktab dasturi): mexanika, issiqlik, elektr, optika, atom fizikasi", te: "School physics: mechanics, thermodynamics, electricity, optics, atomic physics" },
+    { id: 'eng', ico: '<svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg>', uz: 'Ingliz tili', en: 'English', t: "Ingliz tili: grammatika (tenses, articles, prepositions), lug'at, gap tuzilishi", te: "English language: grammar (tenses, articles, prepositions), vocabulary, sentence structure" },
+    { id: 'ielts', ico: '<svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg>', uz: 'IELTS', en: 'IELTS', t: "IELTS: academic vocabulary, reading comprehension, grammar for writing, collocations", te: "IELTS: academic vocabulary, reading comprehension, grammar for writing, collocations" },
+    { id: 'sat', ico: '<svg class="ic" aria-hidden="true"><use href="#i-calculator"/></svg>', uz: 'SAT', en: 'SAT', t: "SAT: math (problem solving, data analysis, algebra) and evidence-based reading & writing", te: "SAT: math (problem solving, data analysis, algebra) and evidence-based reading & writing" }
   ];
   var curSubject = null;
   var subjStats = LS.get('sai-subjects', {});
@@ -422,7 +422,7 @@
       { max_tokens: 700 })
       .then(function (t) { q('exQuizAnalysis').innerHTML = md(t); })
       .catch(function (err) { q('exQuizAnalysis').innerHTML = '<p style="color:var(--undone)">' + e(err.message) + '</p>'; })
-      .then(function () { busy(btn, false, '&#129302; ' + L('Xatolarimni tahlil qil', 'Analyse my mistakes')); });
+      .then(function () { busy(btn, false, '<svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg> ' + L('Xatolarimni tahlil qil', 'Analyse my mistakes')); });
   };
 
   /* ---------- 3.5 XATO TUZATISH: kartochka "necha kunda" ko'rsatkichi ----------
@@ -511,7 +511,7 @@
     } else {
       var d = new Date();
       d.setDate(d.getDate() + days);
-      curCard.due = d.toISOString().slice(0, 10);
+      curCard.due = dkey(d);
     }
 
     LS.set('sai-cards', cards);
@@ -582,7 +582,7 @@
   var DEFAULT_AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
     '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-    '<stop offset="0" stop-color="#3b9eff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>' +
+    '<stop offset="0" stop-color="#35d6c0"/><stop offset="1" stop-color="#0b5f73"/></linearGradient></defs>' +
     '<rect width="100" height="100" fill="url(#g)"/>' +
     '<circle cx="50" cy="40" r="18" fill="#fff" fill-opacity=".92"/>' +
     '<path d="M50 62c-22 0-34 12-34 26v6h68v-6c0-14-12-26-34-26z" fill="#fff" fill-opacity=".92"/>' +
@@ -647,30 +647,19 @@
     if (!q('exRedBadgeCSS')) {
       document.head.insertAdjacentHTML('beforeend',
         '<style id="exRedBadgeCSS">' +
-        '.nav-badge.red{background:#ef4444;color:#fff;animation:exPulse 1.6s ease-in-out infinite}' +
+        '.nav-badge.red{background:var(--undone);color:#fff;animation:exPulse 1.6s ease-in-out infinite}' +
         '@keyframes exPulse{0%,100%{opacity:1}50%{opacity:.55}}' +
-        '.mnav .exdot{position:absolute;top:4px;right:calc(50% - 16px);width:9px;height:9px;border-radius:50%;background:#ef4444}' +
-        '#mobileNav .mnav{position:relative}' +
         '</style>');
     }
     var learnItem = document.querySelector('.sidebar-nav .nav-item[data-page="learn"]');
     if (learnItem && !q('exNavLabel')) {
       learnItem.insertAdjacentHTML('afterend',
         '<div class="nav-section" id="exSocialSection"></div>' +
-        '<div class="nav-item" data-page="rank" onclick="go(\'rank\')"><span class="nav-icon">&#127942;</span> <span id="exNavLabel"></span></div>' +
-        '<div class="nav-item" data-page="clubs" onclick="go(\'clubs\')"><span class="nav-icon">&#127963;</span> <span id="exNavClub"></span>' +
-        '<span class="nav-badge red" id="exClubBadge" style="display:none">0</span></div>' +
-        '<div class="nav-item" data-page="messages" onclick="go(\'messages\')"><span class="nav-icon">&#128172;</span> <span id="exNavMsg"></span>' +
-        '<span class="nav-badge red" id="exMsgBadge" style="display:none">0</span></div>');
-    }
-    var row = document.querySelector('#mobileNav .row');
-    var set = row && row.querySelector('[data-page="settings"]');
-    if (row && set && !q('exNavLabel2')) {
-      set.insertAdjacentHTML('beforebegin',
-        '<button class="mnav" data-page="clubs" onclick="go(\'clubs\')"><span class="i">&#127963;</span><span id="exNavClub2"></span>' +
-        '<span class="exdot" id="exClubDot" style="display:none"></span></button>' +
-        '<button class="mnav" data-page="messages" onclick="go(\'messages\')"><span class="i">&#128172;</span><span id="exNavMsg2"></span>' +
-        '<span class="exdot" id="exMsgDot" style="display:none"></span></button>');
+        '<button type="button" class="nav-item" data-page="rank" onclick="go(\'rank\')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg></span> <span id="exNavLabel"></span></button>' +
+        '<button type="button" class="nav-item" data-page="clubs" onclick="go(\'clubs\')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span> <span id="exNavClub"></span>' +
+        '<span class="nav-badge red" id="exClubBadge" style="display:none">0</span></button>' +
+        '<button type="button" class="nav-item" data-page="messages" onclick="go(\'messages\')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span> <span id="exNavMsg"></span>' +
+        '<span class="nav-badge red" id="exMsgBadge" style="display:none">0</span></button>');
     }
   }
 
@@ -718,7 +707,7 @@
   }
 
   function guestBox() {
-    return '<div class="empty"><div class="ico">&#128274;</div><div>' +
+    return '<div class="empty"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></div><div>' +
       L('Reytingda qatnashish uchun Google bilan kiring.', 'Sign in with Google to join the leaderboard.') +
       '</div></div>';
   }
@@ -737,7 +726,7 @@
       q('exStatRank').textContent = d.rank ? '#' + d.rank : '—';
       renderSolo(d.list || []);
     }).catch(function (err) {
-      q('exSolo').innerHTML = '<div class="empty"><div class="ico">&#9888;</div><div>' + e(err.message) + '</div></div>';
+      q('exSolo').innerHTML = '<div class="empty"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg></div><div>' + e(err.message) + '</div></div>';
     });
   }
 
@@ -745,7 +734,7 @@
 
   function renderSolo(list) {
     if (!list.length) {
-      q('exSolo').innerHTML = '<div class="empty"><div class="ico">&#127942;</div><div>' +
+      q('exSolo').innerHTML = '<div class="empty"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg></div><div>' +
         L('Hali hech kim ball to\u2019plamagan. Birinchi bo\u2019ling!', 'Nobody has scored yet. Be the first.') + '</div></div>';
       return;
     }
@@ -788,14 +777,14 @@
       injectClubSearch();
       exRunClubFilter();
     }).catch(function (err) {
-      q('exClubs').innerHTML = '<div class="empty"><div class="ico">&#9888;</div><div>' + e(err.message) + '</div></div>';
+      q('exClubs').innerHTML = '<div class="empty"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg></div><div>' + e(err.message) + '</div></div>';
     });
   }
 
   function renderClubsList(list, query) {
     var box = q('exClubs'); if (!box) return;
     if (!list.length) {
-      box.innerHTML = '<div class="empty"><div class="ico">&#127963;</div><div>' +
+      box.innerHTML = '<div class="empty"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div><div>' +
         (query
           ? L('\u201C' + query + '\u201D bo\u2019yicha klub topilmadi.', 'No club found for \u201C' + query + '\u201D.')
           : L('Hali klub yo\u2019q. Birinchisini siz tuzing.', 'No clubs yet. Create the first one.')) + '</div></div>';
@@ -899,7 +888,7 @@
 
         q('exMy').innerHTML = warn +
           '<div class="card">' +
-          '<div class="card-title">&#127963; ' + e(d.club.name) + '</div>' +
+          '<div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> ' + e(d.club.name) + '</div>' +
           '<div style="font-size:13px;color:var(--text2)">' + L('Klub kodi', 'Club code') +
           ': <b style="color:var(--gold);letter-spacing:1px">' + e(d.club.code) + '</b></div>' +
           '<div style="margin-top:8px">' + L('Sizning lavozimingiz', 'Your role') + ': ' + roleBadge(myRole) + '</div>' +
@@ -922,12 +911,12 @@
           '<tbody>' + rows + '</tbody></table></div>' +
           '<div class="hint">' + L('Ro\u2019yxat lavozim, keyin XP bo\u2019yicha saralanadi.', 'Sorted by role, then by XP.') + '</div></div>' +
 
-          '<div class="card"><div class="card-title">&#128172; ' + L('Klub chati', 'Club chat') + '</div>' +
+          '<div class="card"><div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg> ' + L('Klub chati', 'Club chat') + '</div>' +
           '<div id="exClubChat" style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:4px 0 10px"></div>' +
           '<div style="display:flex;gap:9px">' +
           '<input id="exClubMsgInput" maxlength="400" style="flex:1" placeholder="' +
           L('Klubga yozing\u2026', 'Write to the club\u2026') + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();exSendClubMsg();}">' +
-          '<button class="chat-send" onclick="exSendClubMsg()">&#10148;</button>' +
+          '<button class="chat-send" onclick="exSendClubMsg()" aria-label="Yuborish"><svg class="ic" aria-hidden="true"><use href="#i-send-horizontal"/></svg></button>' +
           '</div>' +
           '<div class="hint">' + L('Bu yozishmani klubdagi hamma ko\u2019radi.', 'Everyone in the club can see this chat.') + '</div></div>';
 
@@ -935,7 +924,7 @@
         clearInterval(clubChatTimer);
         clubChatTimer = setInterval(function () { exLoadClubChat(true); }, 6000);
       }).catch(function (err) {
-        q('exMy').innerHTML = '<div class="empty"><div class="ico">&#9888;</div><div>' + e(err.message) + '</div></div>';
+        q('exMy').innerHTML = '<div class="empty"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg></div><div>' + e(err.message) + '</div></div>';
       });
   }
 
@@ -1056,7 +1045,7 @@
         if (d.error) { box.innerHTML = '<div class="hint">' + e(d.error.message) + '</div>'; return; }
         var list = d.list || [];
         if (!list.length) {
-          box.innerHTML = '<div class="empty" style="padding:18px"><div class="ico">&#128172;</div><div style="font-size:12.5px">' +
+          box.innerHTML = '<div class="empty" style="padding:18px"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg></div><div style="font-size:12.5px">' +
             L('Hali xabar yo\u2019q. Birinchi bo\u2019lib yozing.', 'No messages yet. Be the first.') + '</div></div>';
           return;
         }
@@ -1176,7 +1165,7 @@
             L('Xabar yozish', 'Send a message') + '</button>');
       })
       .catch(function (err) {
-        body.innerHTML = '<div class="empty"><div class="ico">&#9888;</div><div>' + e(err.message) + '</div></div>';
+        body.innerHTML = '<div class="empty"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg></div><div>' + e(err.message) + '</div></div>';
       });
   };
 
@@ -1319,7 +1308,7 @@
   function paintProfileLabels() {
     var set = function (id, t) { var el = q(id); if (el) el.textContent = t; };
     set('exProfTitle', L('Profil ko\u2019rinishi', 'Public profile'));
-    set('exAvatarBtn', '\uD83D\uDCF7 ' + L('Rasm tanlash', 'Choose photo'));
+    set('exAvatarBtn', L('Rasm tanlash', 'Choose photo'));
     set('exAvatarDel', L('Rasmni olib tashlash', 'Remove photo'));
     set('exBioLabel', L('Bio \u2014 o\u2019zingiz haqingizda', 'Bio \u2014 about you'));
     set('exBioHint', L('Masalan: 11-sinf, IELTS 7.0 ga tayyorlanyapman', 'e.g. Grade 11, preparing for IELTS 7.0'));
@@ -1778,24 +1767,25 @@
       '<div class="card-title" id="exFindTitle"></div>' +
       '<div style="display:flex;gap:8px">' +
       '<input id="exMsgSearch" style="flex:1" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="">' +
-      '<button class="btn btn-gold btn-sm" onclick="exRunMsgSearch()">&#128269;</button>' +
+      '<button class="btn btn-gold btn-sm" onclick="exRunMsgSearch()" aria-label="Qidirish"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>' +
       '</div>' +
       '<div class="hint" id="exFindHint" style="margin-top:6px"></div>' +
       '<div id="exMsgSearchResults"></div>' +
       '</div>' +
       '<div class="card" style="padding:0;overflow:hidden">' +
-      '<div style="display:flex;min-height:58vh">' +
-      '<div id="exConvList" style="width:100%;max-width:250px;border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto">' +
+      '<div class="msg-split" id="exSplit">' +
+      '<div id="exConvList">' +
       '<div id="exConvListRows"></div>' +
       '</div>' +
-      '<div id="exThreadWrap" style="flex:1;display:flex;flex-direction:column;min-width:0">' +
+      '<div id="exThreadWrap">' +
       '<div id="exThreadEmpty" class="empty" style="margin:auto"></div>' +
       '<div id="exThreadBody" style="display:none;flex-direction:column;flex:1;min-height:0">' +
+      '<button type="button" class="btn btn-ghost btn-sm thread-back" aria-label="Orqaga" style="margin:10px 12px 0;justify-self:start;width:44px" onclick="exCloseThread()"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>' +
       '<div id="exThreadHead" style="padding:13px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px"></div>' +
       '<div id="exThreadMsgs" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px"></div>' +
       '<div style="display:flex;gap:9px;padding:12px;border-top:1px solid var(--border)">' +
       '<input id="exMsgInput" maxlength="500" onkeydown="if(event.key===\'Enter\')exSendMsg()">' +
-      '<button class="chat-send" onclick="exSendMsg()">&#10148;</button>' +
+      '<button class="chat-send" onclick="exSendMsg()" aria-label="Yuborish"><svg class="ic" aria-hidden="true"><use href="#i-send-horizontal"/></svg></button>' +
       '</div></div></div></div></div>' +
       '</section>');
   }
@@ -1808,12 +1798,12 @@
     set('exMsgSub', L('Talabalar bilan bevosita yozishing.', 'Message other students directly.'));
     set('exNavMsg', L('Xabarlar', 'Messages'));
     set('exNavMsg2', L('Xabar', 'Chat'));
-    set('exFindTitle', '\uD83D\uDD0D ' + L('Odam qidirish', 'Find someone'));
+    set('exFindTitle', L('Odam qidirish', 'Find someone'));
     set('exFindHint', L('Username bo\u2019yicha qidiring va to\u2019g\u2019ridan-to\u2019g\u2019ri yozing.',
       'Search by username and message them directly.'));
     var sp = q('exMsgSearch'); if (sp) sp.placeholder = L('Masalan: azizbek_a', 'For example: azizbek_a');
     var ph = q('exMsgInput'); if (ph) ph.placeholder = L('Xabar yozing…', 'Type a message…');
-    var em = q('exThreadEmpty'); if (em) em.innerHTML = '<div class="ico">&#128172;</div><div>' +
+    var em = q('exThreadEmpty'); if (em) em.innerHTML = '<div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg></div><div>' +
       L('Suhbat tanlang yoki Reytingda username orqali qidiring.', 'Pick a conversation, or search by username on the Leaderboard page.') + '</div>';
   }
 
@@ -1841,7 +1831,7 @@
   function exRenderConvList(list) {
     var box = q('exConvListRows'); if (!box) return;
     if (!list.length) {
-      box.innerHTML = '<div class="empty" style="padding:20px 14px"><div class="ico">&#128172;</div><div style="font-size:12.5px">' +
+      box.innerHTML = '<div class="empty" style="padding:20px 14px"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg></div><div style="font-size:12.5px">' +
         L('Hali suhbat yo\u2019q', 'No conversations yet') + '</div></div>';
       return;
     }
@@ -1851,7 +1841,7 @@
         '<div style="width:32px;height:32px;border-radius:50%;background:var(--surface3);display:grid;place-items:center;font-weight:700;flex-shrink:0">' +
         e((c.name || c.username || '?').charAt(0).toUpperCase()) + '</div>';
       return '<div onclick="exOpenThread(\'' + e(c.username) + '\')" data-name="' + e(c.name).replace(/"/g, '') + '" data-pic="' + e(c.picture) + '" ' +
-        'style="display:flex;gap:10px;align-items:center;padding:11px 14px;cursor:pointer;border-bottom:1px solid var(--border);' + active + '">' +
+        'role="button" tabindex="0" onkeydown="if(event.key===\'Enter\')this.click()" style="display:flex;gap:10px;align-items:center;padding:11px 14px;cursor:pointer;border-bottom:1px solid var(--border);' + active + '">' +
         av + '<div style="min-width:0;flex:1">' +
         '<div style="font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;gap:6px">' +
         '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + e(c.name || ('@' + c.username)) + '</span>' +
@@ -1868,6 +1858,7 @@
       var row = document.querySelector('#exConvList [onclick*="' + username + '"]');
       if (row) { name = row.getAttribute('data-name') || ''; picture = row.getAttribute('data-pic') || ''; }
     }
+    var split = q('exSplit'); if (split) split.classList.add('thread-open');
     msgPeer = username;
     q('exThreadEmpty').style.display = 'none';
     q('exThreadBody').style.display = 'flex';
@@ -1879,6 +1870,14 @@
     exLoadThread();
     clearInterval(msgTimer);
     msgTimer = setInterval(exLoadThread, 4000);
+  };
+
+  window.exCloseThread = function () {
+    var split = q('exSplit'); if (split) split.classList.remove('thread-open');
+    msgPeer = null;
+    clearInterval(msgTimer);
+    var body = q('exThreadBody'); if (body) body.style.display = 'none';
+    var empty = q('exThreadEmpty'); if (empty) empty.style.display = '';
   };
 
   function exLoadThread() {
@@ -1966,7 +1965,7 @@
     box.insertAdjacentHTML('beforebegin',
       '<div style="display:flex;gap:8px;margin-bottom:6px">' +
       '<input id="exClubSearch" style="flex:1" placeholder="' + L('Klub nomi yoki kodi…', 'Club name or code…') + '">' +
-      '<button class="btn btn-gold btn-sm" id="exClubSearchBtn" onclick="exRunClubFilter()">&#128269;</button>' +
+      '<button class="btn btn-gold btn-sm" id="exClubSearchBtn" onclick="exRunClubFilter()" aria-label="Qidirish"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>' +
       '<button class="btn btn-ghost btn-sm" id="exClubClearBtn" onclick="exClearClubSearch()">&#10005;</button>' +
       '</div>' +
       '<div id="exClubSearchInfo" class="hint" style="margin-bottom:12px"></div>');
@@ -2039,6 +2038,13 @@
     else { clearInterval(msgTimer); }
   };
 
+  function paintUsernameLabels() {
+    var title = q('exUserTitle'); if (title) title.textContent = L('Username (foydalanuvchi nomi)', 'Username');
+    var hint = q('exUserHint'); if (hint) hint.textContent = L(
+      'Boshqa talabalar sizni shu nom orqali topadi va xabar yoza oladi. Faqat lotin harf, raqam va pastki chiziq, 3-20 belgi.',
+      'Other students find and message you by this name. Latin letters, digits and underscore only, 3-20 characters.');
+    var sv = q('exUsernameSave'); if (sv) sv.textContent = L('Saqlash', 'Save');
+  }
   var _setLang2 = window.setLang;
   window.setLang = function (l) {
     _setLang2(l);
@@ -2046,11 +2052,7 @@
     paintProfileLabels();
     var us = q('exUserSearch'); if (us) us.placeholder = L('Username bo\u2019yicha qidirish…', 'Search by username…');
     var cs = q('exClubSearch'); if (cs) cs.placeholder = L('Klub nomi bo\u2019yicha qidirish…', 'Search clubs by name…');
-    var title = q('exUserTitle'); if (title) title.textContent = '@ ' + L('Username (foydalanuvchi nomi)', 'Username');
-    var hint = q('exUserHint'); if (hint) hint.textContent = L(
-      'Boshqa talabalar sizni shu nom orqali topadi va xabar yoza oladi. Faqat lotin harf, raqam va pastki chiziq, 3-20 belgi.',
-      'Other students find and message you by this name. Latin letters, digits and underscore only, 3-20 characters.');
-    var sv = q('exUsernameSave'); if (sv) sv.textContent = L('Saqlash', 'Save');
+    paintUsernameLabels();
     paintLogoutLabels();
   };
 
@@ -2066,6 +2068,7 @@
       injectMessagesSearch();
       injectProfileCard();
       exRemoveOldDangerZone();
+      paintUsernameLabels();
       paintMsgLabels();
       paintLogoutLabels();
       exAfterSwitch();

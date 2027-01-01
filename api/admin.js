@@ -1,5 +1,5 @@
 // api/admin.js — foydalanuvchilar ro'yxati va faoliyat jurnalini qaytaradi
-// Himoya 1: ?key=... ADMIN_KEY bilan mos kelishi shart.
+// Himoya 1: x-admin-key sarlavhasi ADMIN_KEY bilan mos kelishi shart.
 // Himoya 2: 5 marta xato parol — 10 daqiqaga blok.
 // ?view=users (standart) yoki ?view=activity
 
@@ -17,12 +17,12 @@ async function sb(path, opts) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
   if (req.method !== "GET") return res.status(405).json({ error: { message: "Faqat GET" } });
   if (!SB_URL || !SB_KEY) return res.status(200).json({ error: { message: "Baza ulanmagan (Supabase env yo'q)" } });
 
   const ip = (req.headers["x-forwarded-for"] || "unknown").split(",")[0].trim();
-  const key = req.query.key;
+  /* Parol URL'da emas, sarlavhada keladi: URL server jurnallariga yozilib qoladi */
+  const key = req.headers["x-admin-key"];
   const view = req.query.view === "activity" ? "activity" : "users";
 
   try {

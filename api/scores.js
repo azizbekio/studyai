@@ -8,7 +8,8 @@
    Kerakli env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 ============================================================ */
 
-const { requireUser } = require('./_session');
+const { requireUser, readSession } = require('./_session');
+const { guard } = require('./_ratelimit');
 
 const SB_URL = process.env.SUPABASE_URL;
 const SB_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -63,13 +64,26 @@ module.exports = async (req, res) => {
       if (!who) return;
       const b = readBody(req);
       const email = who.email;
+      if (!guard(res, 'scores:' + email, 12, 60000)) return;
+
+      /* XP birdaniga sakrab ketmasin: avvalgi qiymatga vaqtga qarab
+         ruxsat etilgan o'sishni qo'shamiz. Qolgani keyingi yuborishda yoziladi. */
+      const prevRows = await sb(TABLE + '?select=xp,coins,updated_at&email=eq.' + encodeURIComponent(email));
+      const prev = prevRows && prevRows[0];
+      let maxXp = 2000;
+      if (prev) {
+        const seconds = Math.max(0, (Date.now() - new Date(prev.updated_at || 0).getTime()) / 1000);
+        maxXp = (prev.xp || 0) + 150 + Math.floor(seconds / 4);
+      }
+      const xp = int(b.xp, 0, Math.min(maxXp, 5000000));
+
       const row = {
         email: email,
         name: String(b.name || '').slice(0, 60),
         picture: String(b.picture || '').slice(0, 400),
-        xp: int(b.xp, 0, 5000000),
-        level: int(b.level, 1, 99),
-        coins: int(b.coins, 0, 5000000),
+        xp: xp,
+        level: Math.min(7, Math.floor(xp / 250) + 1),
+        coins: int(b.coins, 0, Math.max(xp, (prev && prev.coins) || 0)),
         streak: int(b.streak, 0, 3650),
         tasks_done: int(b.tasks_done, 0, 500000),
         quizzes: int(b.quizzes, 0, 500000),
@@ -107,7 +121,9 @@ module.exports = async (req, res) => {
     }
 
     const top = Math.min(parseInt(query.top, 10) || 50, 200);
-    const meEmail = String(query.email || '').trim().toLowerCase();
+    /* "Men" kimligi faqat imzolangan sessiyadan olinadi, URL'dagi email'dan emas */
+    const session = readSession(req);
+    const meEmail = session ? session.email : '';
 
     // Reyting uchun eng ko'pi bilan 500 ta qator (hozircha yetarli)
     const all = await sb(TABLE +

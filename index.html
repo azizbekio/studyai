@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d1b2a">
+<meta name="theme-color" content="#071a1e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,8 +19,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EX58BHR0G5"></script>
@@ -32,241 +31,322 @@
 </script>
 <style>
 :root{
-  --bg:#0d1b2a; --surface:#13263a; --surface2:#182f48; --surface3:#1f3b59;
-  --border:#22415f; --border2:#2d557a;
-  --gold:#3b9eff; --gold2:#1f82e8; --on-gold:#04101c;
-  --gold-dim:rgba(59,158,255,.14); --gold-glow:rgba(59,158,255,.07);
-  --text:#eaf3fb; --text2:#8fb0cc; --text3:#5c7f9e;
-  --done:#2ecc71; --half:#f5c518; --undone:#ef4d5a;
-  --r:14px; --shadow:0 10px 30px rgba(0,0,0,.28);
+  /* "Lojuvard" — Samarqand koshinlaridan: to'q feruza fon, feruza urg'u, oltin faqat mukofot uchun */
+  --bg:#071a1e; --surface:#0d262c; --surface2:#12313a; --surface3:#1a414b;
+  --border:#1d434d; --border2:#2d5d68;
+  --gold:#35d6c0; --gold2:#23b9a5; --on-gold:#04231f; --gold-dim:rgba(53,214,192,.14); --gold-glow:rgba(53,214,192,.06);
+  --reward:#f4b740;
+  --text:#ecf7f5; --text2:#a9c8c6; --text3:#7fa2a3;
+  --done:#4ade80; --half:#f4b740; --undone:#ff6b6b;
+  --r:18px; --r-sm:12px; --shadow:0 18px 40px rgba(0,8,10,.38);
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Onest',system-ui,sans-serif;
 }
-[data-theme=dark]{--bg:#09090b;--surface:#111113;--surface2:#17171a;--surface3:#202024;--border:#26262b;--border2:#33333a;--gold:#f5c518;--gold2:#e0b207;--on-gold:#121200;--gold-dim:rgba(245,197,24,.13);--gold-glow:rgba(245,197,24,.06);--text:#f2f2f2;--text2:#a1a1a8;--text3:#6b6b73;--done:#22c55e;--half:#f5c518;--undone:#ef4444;--shadow:0 10px 30px rgba(0,0,0,.5)}
-[data-theme=light]{--bg:#f4f6f9;--surface:#fff;--surface2:#f2f5f9;--surface3:#e8edf3;--border:#e2e8f0;--border2:#cfd9e4;--gold:#0f62d6;--gold2:#0b4fb0;--on-gold:#fff;--gold-dim:rgba(15,98,214,.10);--gold-glow:rgba(15,98,214,.05);--text:#101828;--text2:#4b5563;--text3:#8a94a4;--done:#16a34a;--half:#ca8a04;--undone:#dc2626;--shadow:0 8px 24px rgba(16,24,40,.08)}
+[data-theme=dark]{--bg:#0a0a0c;--surface:#131316;--surface2:#1a1a1f;--surface3:#25252b;--border:#2a2a31;--border2:#3a3a43;--gold:#f5c518;--gold2:#ddb012;--on-gold:#141100;--gold-dim:rgba(245,197,24,.13);--gold-glow:rgba(245,197,24,.05);--reward:#f5c518;--text:#f4f3ef;--text2:#b0afb6;--text3:#8c8b94;--done:#3ddc7f;--half:#f5c518;--undone:#ff6b6b;--shadow:0 18px 40px rgba(0,0,0,.55)}
+[data-theme=light]{--bg:#eef5f4;--surface:#fff;--surface2:#f3f8f7;--surface3:#e1eceb;--border:#d8e6e4;--border2:#bcd2cf;--gold:#0a7268;--gold2:#075b53;--on-gold:#fff;--gold-dim:rgba(10,114,104,.11);--gold-glow:rgba(10,114,104,.05);--reward:#9a6200;--text:#0c2427;--text2:#3e5a5d;--text3:#587275;--done:#137a3c;--half:#8f5f00;--undone:#c42b2b;--shadow:0 12px 30px rgba(12,50,54,.10)}
+
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.55;font-size:14px}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.55;font-size:15px}
+h1,h2,h3{text-wrap:balance}
+button,input,textarea,select{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:9px}::-webkit-scrollbar-track{background:transparent}
+.ic{width:1.2em;height:1.2em;flex-shrink:0;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:12px;top:-60px;z-index:3000;background:var(--gold);color:var(--on-gold);padding:10px 14px;border-radius:10px;font-weight:600}
+.skip:focus{top:12px}
+
+/* ---------- shell ---------- */
 .app{display:flex;min-height:100vh}
-.sidebar{width:246px;background:var(--surface);border-right:1px solid var(--border);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:500;transition:transform .28s cubic-bezier(.4,0,.2,1)}
-.sidebar-top{padding:18px;border-bottom:1px solid var(--border)}
+.sidebar{width:252px;background:var(--surface);border-right:1px solid var(--border);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:500;transition:transform .28s cubic-bezier(.4,0,.2,1),visibility .28s}
+.sidebar-top{padding:20px 20px 14px}
 .logo{display:flex;align-items:center;gap:11px}
-.logo-icon{width:36px;height:36px;border-radius:11px;background:var(--gold);display:grid;place-items:center;font-size:19px;flex-shrink:0}
-.logo-text{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;letter-spacing:-.3px}
+.logo-icon{width:38px;height:38px;border-radius:12px 12px 12px 4px;background:var(--gold);color:var(--on-gold);display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.logo-text{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-.4px}
 .logo-text span{color:var(--gold)}
-.logo-badge{font-size:10px;color:var(--text3)}
-.sidebar-nav{padding:10px;flex:1;overflow-y:auto}
-.nav-section{font-size:10px;color:var(--text3);letter-spacing:.9px;padding:12px 9px 5px;font-weight:600}
-.nav-item{display:flex;align-items:center;gap:11px;padding:10px;border-radius:10px;cursor:pointer;font-size:13.5px;color:var(--text2);border:1px solid transparent;transition:background .15s,color .15s;user-select:none}
+.logo-badge{font-size:11px;color:var(--text3)}
+.sidebar-nav{padding:4px 12px 12px;flex:1;overflow-y:auto}
+.nav-section{font-size:12px;color:var(--text3);padding:14px 10px 5px;font-weight:600}
+.nav-item{display:flex;width:100%;align-items:center;gap:12px;padding:9px 11px;border-radius:var(--r-sm);cursor:pointer;font-size:14px;color:var(--text2);border:0;background:none;text-align:left;transition:background .15s,color .15s;user-select:none}
 .nav-item:hover{background:var(--surface2);color:var(--text)}
-.nav-item.active{background:var(--gold-dim);color:var(--gold);border-color:var(--gold-dim);font-weight:600}
-.nav-icon{font-size:16px;width:20px;text-align:center}
-.nav-badge{margin-left:auto;background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px}
-.sidebar-bottom{padding:10px;border-top:1px solid var(--border)}
-.user-card{display:flex;align-items:center;gap:10px;padding:10px;border-radius:11px;background:var(--surface2)}
-.user-avatar{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--on-gold);display:grid;place-items:center;font-weight:700;overflow:hidden;flex-shrink:0}
+.nav-item.active{background:var(--gold-dim);color:var(--gold);font-weight:600}
+.nav-icon{font-size:16px;width:20px;display:grid;place-items:center}
+.nav-badge{margin-left:auto;background:var(--gold);color:var(--on-gold);font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px}
+.sidebar-bottom{padding:12px;border-top:1px solid var(--border)}
+.user-card{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--surface2)}
+.user-avatar{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--on-gold);display:grid;place-items:center;font-weight:700;overflow:hidden;flex-shrink:0}
 .user-avatar img{width:100%;height:100%;object-fit:cover}
-.user-name{font-size:13px;font-weight:600}
-.user-level{font-size:11px;color:var(--text3)}
-.xp-bar{height:4px;background:var(--surface3);border-radius:99px;margin-top:6px;overflow:hidden}
-.xp-fill{height:100%;background:var(--gold);border-radius:99px;transition:width .5s}
-.main{margin-left:246px;flex:1;padding:26px 30px 60px;max-width:1140px}
-.page{display:none}.page.active{display:block}
-.page-header{font-family:'Space Grotesk',sans-serif;font-size:25px;font-weight:700;letter-spacing:-.5px}
-.page-sub{color:var(--text2);font-size:13px;margin-bottom:22px}
-.mobile-header{display:none;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:100}
-.hamburger{background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:40px;height:40px;font-size:17px;color:var(--text);cursor:pointer}
-.mobile-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:499;opacity:0;pointer-events:none;transition:opacity .25s}
+.user-name{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-level{font-size:12px;color:var(--text3)}
+.xp-bar{height:5px;background:var(--surface3);border-radius:99px;margin-top:6px;overflow:hidden}
+.xp-fill{height:100%;background:var(--reward);border-radius:99px;transition:width .5s}
+.main{margin-left:252px;flex:1;min-width:0;padding:30px clamp(18px,3vw,44px) 70px;max-width:1180px}
+.page{display:none}.page.active{display:block;animation:in .25s ease}
+.page-header{font-family:var(--display);font-size:32px;font-weight:700;letter-spacing:-.8px;line-height:1.15}
+.page-sub{color:var(--text2);font-size:14px;margin:4px 0 22px}
+.mobile-header{display:none;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);padding:10px 0;z-index:100}
+.hamburger{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);width:44px;height:44px;font-size:19px;color:var(--text);cursor:pointer;display:grid;place-items:center}
+.mobile-overlay{position:fixed;inset:0;background:rgba(0,8,10,.6);z-index:499;opacity:0;pointer-events:none;transition:opacity .25s}
 .mobile-overlay.open{opacity:1;pointer-events:auto}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:16px}
-.card-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.section-title{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;color:var(--text3);letter-spacing:.6px;margin:22px 0 10px}
-input,textarea,select{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:11px 13px;color:var(--text);font-family:inherit;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s;resize:vertical}
+
+/* ---------- controls ---------- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:16px}
+.card-title{font-family:var(--display);font-size:17px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.section-title{font-family:var(--display);font-size:17px;font-weight:600;margin:24px 0 10px}
+input,textarea,select{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r-sm);padding:11px 14px;color:var(--text);font-size:15px;min-height:46px;outline:none;transition:border-color .15s,box-shadow .15s;resize:vertical}
 input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim)}
 input::placeholder,textarea::placeholder{color:var(--text3)}
 .form-group{margin-bottom:12px}
-.form-label{font-size:12px;color:var(--text2);margin-bottom:6px;display:block;font-weight:500}
+.form-label{font-size:13px;color:var(--text2);margin-bottom:6px;display:block;font-weight:500}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hint{font-size:11.5px;color:var(--text3);margin-top:5px}
-.btn{padding:10px 18px;border-radius:10px;border:1px solid transparent;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:600;transition:transform .12s,background .15s,border-color .15s;display:inline-flex;align-items:center;gap:7px;justify-content:center}
+.hint{font-size:12.5px;color:var(--text3);margin-top:5px}
+.btn{min-height:44px;padding:10px 18px;border-radius:var(--r-sm);border:1px solid transparent;cursor:pointer;font-size:14px;font-weight:600;transition:transform .12s,background .15s,border-color .15s;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
 .btn:active{transform:scale(.97)}
 .btn-gold{background:var(--gold);color:var(--on-gold)}
 .btn-gold:hover{background:var(--gold2)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn-ghost{background:transparent;color:var(--text2);border-color:var(--border2)}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
-.btn-danger{background:transparent;color:var(--undone);border-color:color-mix(in srgb,var(--undone) 35%,transparent)}
-.btn-sm{padding:6px 12px;font-size:12.5px;border-radius:8px}
-.icon-btn{background:transparent;border:1px solid var(--border);color:var(--text3);width:32px;height:32px;border-radius:8px;cursor:pointer;display:grid;place-items:center;transition:color .15s,border-color .15s}
-.icon-btn:hover{color:var(--gold);border-color:var(--gold)}
-.chips{display:flex;gap:7px;flex-wrap:wrap}
-.chip{padding:6px 13px;border-radius:99px;border:1px solid var(--border2);background:var(--surface2);color:var(--text2);font-size:12.5px;cursor:pointer;transition:all .15s}
+.btn-danger{background:transparent;color:var(--undone);border-color:color-mix(in srgb,var(--undone) 40%,transparent)}
+.btn-sm{min-height:38px;padding:7px 14px;font-size:13px}
+.icon-btn{background:transparent;border:1px solid var(--border);color:var(--text3);width:40px;height:40px;border-radius:10px;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:color .15s,border-color .15s}
+.icon-btn:hover{color:var(--undone);border-color:var(--undone)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 15px;border-radius:99px;border:1px solid var(--border2);background:transparent;color:var(--text2);font-size:13.5px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .chip:hover{border-color:var(--gold);color:var(--gold)}
 .chip.active{background:var(--gold);border-color:var(--gold);color:var(--on-gold);font-weight:600}
-.task-item{background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--border2);border-radius:12px;padding:13px 15px;margin-bottom:9px;animation:in .2s ease}
-.task-item.done{border-left-color:var(--done)}.task-item.half{border-left-color:var(--half)}.task-item.undone{border-left-color:var(--undone)}
+
+/* ---------- Bugun: kun chizig'i (sahifaning asosiy elementi) ---------- */
+.day{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:24px;margin-bottom:16px}
+.day-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.day-big{font-family:var(--display);font-size:46px;font-weight:700;line-height:1;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.day-big small{font-size:18px;font-weight:500;color:var(--text2);letter-spacing:0}
+.day-facts{display:flex;gap:10px}
+.day-fact{display:flex;align-items:center;gap:8px;background:var(--surface2);border-radius:var(--r-sm);padding:8px 14px;font-size:13px;color:var(--text2)}
+.day-fact b{font-family:var(--display);font-size:20px;color:var(--text)}
+.day-fact .ic{color:var(--reward);font-size:18px}
+.day-line{display:flex;gap:4px;height:58px;margin-top:18px}
+.seg{flex:var(--h,1) 1 0;min-width:16px;border:0;border-radius:10px;background:var(--surface3);color:var(--text);font-size:12px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 8px;cursor:pointer;text-align:left;transform-origin:left;animation:grow .45s cubic-bezier(.2,.8,.2,1) both}
+.seg.done{background:var(--done);color:#062b14}
+.seg.half{background:linear-gradient(90deg,var(--half) 50%,var(--surface3) 50%)}
+.seg.undone{background:color-mix(in srgb,var(--undone) 30%,var(--surface2))}
+.seg.free{cursor:default;background:repeating-linear-gradient(135deg,transparent 0 7px,var(--border) 7px 9px);border:1px dashed var(--border2);color:var(--text3)}
+.day-note{font-size:13px;color:var(--text2);margin-top:10px}
+#todayProgress{margin-top:16px}
+[data-theme=light] .seg.done{color:#fff}
+[data-theme=light] .seg.half{background:linear-gradient(90deg,#f4b740 50%,var(--surface3) 50%)}
+.today-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.today-grid>div{min-width:0}
+
+.task-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;margin-bottom:10px;animation:in .2s ease;transition:border-color .15s}
+.task-item.done{border-color:color-mix(in srgb,var(--done) 45%,var(--border))}
+.task-item.half{border-color:color-mix(in srgb,var(--half) 45%,var(--border))}
+.task-item.undone{border-color:color-mix(in srgb,var(--undone) 45%,var(--border))}
 .task-head{display:flex;align-items:flex-start;gap:10px}
-.task-title{font-size:14.5px;font-weight:600;flex:1;word-break:break-word}
+.task-title{font-size:15.5px;font-weight:600;word-break:break-word}
 .task-item.done .task-title{color:var(--text2);text-decoration:line-through}
-.task-meta{font-size:12.5px;color:var(--text3);margin-top:3px}
-.status-btns{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
-.status-btn{padding:6px 12px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;border:1px solid;background:transparent;opacity:.6;transition:opacity .15s,background .15s}
-.status-btn:hover,.status-btn.active{opacity:1}
-.status-btn.s-done{color:var(--done);border-color:color-mix(in srgb,var(--done) 35%,transparent)}
+.task-meta{font-size:13px;color:var(--text3);margin-top:3px}
+.status-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.status-btn{min-height:38px;padding:6px 14px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;border:1px solid var(--border2);background:transparent;color:var(--text2);transition:color .15s,background .15s,border-color .15s}
+.status-btn.s-done:hover,.status-btn.s-done.active{color:var(--done);border-color:var(--done)}
+.status-btn.s-half:hover,.status-btn.s-half.active{color:var(--half);border-color:var(--half)}
+.status-btn.s-undone:hover,.status-btn.s-undone.active{color:var(--undone);border-color:var(--undone)}
 .status-btn.s-done.active{background:color-mix(in srgb,var(--done) 14%,transparent)}
-.status-btn.s-half{color:var(--half);border-color:color-mix(in srgb,var(--half) 35%,transparent)}
 .status-btn.s-half.active{background:color-mix(in srgb,var(--half) 14%,transparent)}
-.status-btn.s-undone{color:var(--undone);border-color:color-mix(in srgb,var(--undone) 35%,transparent)}
 .status-btn.s-undone.active{background:color-mix(in srgb,var(--undone) 14%,transparent)}
-.progress-label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--text2);margin-bottom:6px}
+.progress-label{display:flex;justify-content:space-between;font-size:13px;color:var(--text2);margin-bottom:6px}
 .progress-bar{height:8px;background:var(--surface3);border-radius:99px;overflow:hidden}
 .progress-fill{height:100%;background:var(--gold);border-radius:99px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+
+/* ---------- stats ---------- */
 .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px}
-.stat-num{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;line-height:1.1}
-.stat-label{font-size:11.5px;color:var(--text2);margin-top:3px}
-.streak-num{font-family:'Space Grotesk',sans-serif;font-size:58px;font-weight:700;color:var(--gold);line-height:1}
-.streak-best{background:var(--gold-dim);border:1px solid var(--gold-dim);border-radius:11px;padding:10px 16px;text-align:center}
-.streak-best-num{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--gold)}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px}
+.stat-num{font-family:var(--display);font-size:32px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat-label{font-size:12.5px;color:var(--text2);margin-top:3px}
+.streak-num{font-family:var(--display);font-size:64px;font-weight:700;color:var(--reward);line-height:1}
+.streak-best{background:var(--surface2);border-radius:var(--r-sm);padding:10px 18px;text-align:center}
+.streak-best-num{font-family:var(--display);font-size:26px;font-weight:700;color:var(--reward)}
 .week-dots{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
 .dot-wrap{display:flex;flex-direction:column;align-items:center;gap:5px}
-.dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:1.5px solid var(--border)}
+.dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:12px;font-weight:700;border:1.5px solid var(--border)}
 .dot.d-done{background:color-mix(in srgb,var(--done) 15%,transparent);color:var(--done);border-color:color-mix(in srgb,var(--done) 45%,transparent)}
 .dot.d-half{background:color-mix(in srgb,var(--half) 15%,transparent);color:var(--half);border-color:color-mix(in srgb,var(--half) 45%,transparent)}
 .dot.d-miss{background:var(--surface2);color:var(--text3)}
 .dot.today{outline:2px solid var(--gold);outline-offset:2px}
-.dot-day{font-size:10.5px;color:var(--text3)}
+.dot-day{font-size:11px;color:var(--text3)}
 .chart-box{position:relative;width:100%;height:230px}
-.legend{display:flex;gap:16px;margin-top:12px;font-size:12px;color:var(--text2);flex-wrap:wrap}
+.legend{display:flex;gap:16px;margin-top:12px;font-size:12.5px;color:var(--text2);flex-wrap:wrap}
 .legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{padding:10px 12px;text-align:left;font-size:11.5px;color:var(--text2);font-weight:600;border-bottom:1px solid var(--border);white-space:nowrap}
-td{padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{padding:10px 12px;text-align:left;font-size:12px;color:var(--text2);font-weight:600;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
 tr:last-child td{border:none}
-.chat-shell{display:flex;flex-direction:column;height:calc(100vh - 215px);min-height:420px}
+
+/* ---------- chat ---------- */
+.chat-shell{display:flex;flex-direction:column;height:calc(100dvh - 210px);min-height:420px}
 .chat-messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:4px 2px 16px}
-.msg{display:flex;flex-direction:column;max-width:82%;animation:in .2s ease}
+.msg{display:flex;flex-direction:column;max-width:80%;animation:in .2s ease}
 .msg.me{align-self:flex-end;align-items:flex-end}
 .msg.ai{align-self:flex-start}
-.msg-name{font-size:10.5px;color:var(--text3);margin-bottom:4px;padding:0 4px}
-.bubble{padding:12px 15px;border-radius:14px;font-size:14px;line-height:1.7;word-break:break-word}
-.msg.me .bubble{background:var(--gold);color:var(--on-gold);border-bottom-right-radius:4px;font-weight:500}
-.msg.ai .bubble{background:var(--surface2);border:1px solid var(--border);border-bottom-left-radius:4px}
-.bubble h3,.ai-content h3{font-size:14.5px;margin:10px 0 5px;color:var(--gold);font-family:'Space Grotesk',sans-serif}
+.msg-name{font-size:11.5px;color:var(--text3);margin-bottom:4px;padding:0 4px}
+.bubble{padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.7;word-break:break-word}
+.msg.me .bubble{background:var(--gold);color:var(--on-gold);border-bottom-right-radius:5px;font-weight:500}
+.msg.ai .bubble{background:var(--surface2);border:1px solid var(--border);border-bottom-left-radius:5px}
+.bubble h3,.ai-content h3{font-size:16px;margin:10px 0 5px;color:var(--gold);font-family:var(--display)}
 .bubble p,.ai-content p{margin:0 0 8px}.bubble p:last-child{margin:0}
 .bubble ul,.bubble ol,.ai-content ul,.ai-content ol{margin:6px 0 8px 20px}
 .bubble li,.ai-content li{margin-bottom:4px}
-.bubble code,.ai-content code{background:var(--surface3);padding:2px 6px;border-radius:5px;font-size:12.5px;font-family:ui-monospace,monospace}
+.bubble code,.ai-content code{background:var(--surface3);padding:2px 6px;border-radius:5px;font-size:13px;font-family:ui-monospace,monospace}
 .msg-tools{display:flex;gap:8px;margin-top:6px;opacity:0;transition:opacity .15s}
 .msg:hover .msg-tools,.msg:focus-within .msg-tools{opacity:1}
-.msg-tool{background:none;border:none;color:var(--text3);font-size:11.5px;cursor:pointer;padding:2px 4px}
+@media (hover:none){.msg-tools{opacity:1}}
+.msg-tool{background:none;border:none;color:var(--text3);font-size:12px;cursor:pointer;padding:6px}
 .msg-tool:hover{color:var(--gold)}
 .chat-input-row{display:flex;gap:9px;align-items:flex-end;padding-top:12px;border-top:1px solid var(--border)}
-.chat-input-row textarea{min-height:46px;max-height:140px;resize:none}
-.chat-send{width:46px;height:46px;border-radius:12px;background:var(--gold);color:var(--on-gold);border:none;cursor:pointer;font-size:17px;flex-shrink:0}
+.chat-input-row textarea{max-height:140px;resize:none}
+.chat-send{width:46px;height:46px;border-radius:var(--r-sm);background:var(--gold);color:var(--on-gold);border:none;cursor:pointer;font-size:18px;flex-shrink:0;display:grid;place-items:center}
 .chat-send:disabled{opacity:.45;cursor:not-allowed}
 .typing{display:inline-flex;gap:5px;align-items:center;height:22px}
-.typing i{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:bounce 1.2s infinite}
+.typing i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:bounce 1.2s infinite}
 .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
-.ai-box{background:var(--gold-glow);border:1px solid var(--gold-dim);border-radius:var(--r);padding:18px;margin-top:14px;display:none}
+.ai-box{background:var(--gold-glow);border:1px solid var(--gold-dim);border-radius:var(--r);padding:20px;margin:14px 0 16px;display:none}
 .ai-box.visible{display:block;animation:in .25s ease}
-.ai-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:var(--gold);margin-bottom:12px;flex-wrap:wrap}
-.ai-content{font-size:14px;line-height:1.75}
-.history-item{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:9px}
-.history-date{font-size:11.5px;color:var(--text3)}
-.history-goal{font-size:14px;font-weight:600;margin-top:2px}
-.history-preview{font-size:12.5px;color:var(--text2);margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ai-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--display);font-size:15px;font-weight:600;color:var(--gold);margin-bottom:12px;flex-wrap:wrap}
+.ai-content{font-size:15px;line-height:1.75;max-width:75ch}
+.history-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;margin-bottom:10px}
+.history-date{font-size:12px;color:var(--text3)}
+.history-goal{font-size:15px;font-weight:600;margin-top:2px}
+.history-preview{font-size:13px;color:var(--text2);margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:10px}
 .day-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 4px;text-align:center}
-.day-name{font-size:10px;color:var(--text3)}
-.day-hours{font-size:16px;font-weight:700;color:var(--gold);font-family:'Space Grotesk',sans-serif}
-.day-task{font-size:9.5px;color:var(--text3);line-height:1.3;margin-top:2px}
-.timer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.timer-clock{font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-1px}
-.timer-ring{--p:0;width:74px;height:74px;border-radius:50%;flex-shrink:0;background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--surface3) 0);display:grid;place-items:center}
-.timer-ring div{width:60px;height:60px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:18px}
+.day-name{font-size:11px;color:var(--text3)}
+.day-hours{font-size:17px;font-weight:700;color:var(--gold);font-family:var(--display)}
+.day-task{font-size:10px;color:var(--text3);line-height:1.3;margin-top:2px}
+.timer{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.timer-clock{font-family:var(--display);font-size:52px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-1.5px;line-height:1}
+.timer-ring{--p:0;width:96px;height:96px;border-radius:50%;flex-shrink:0;background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--surface3) 0);display:grid;place-items:center}
+.timer-ring div{width:80px;height:80px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:30px;color:var(--gold)}
 .empty{text-align:center;padding:38px 18px;color:var(--text3)}
-.empty .ico{font-size:34px;margin-bottom:10px}
-.modal-overlay{position:fixed;inset:0;background:rgba(3,8,15,.72);z-index:1000;display:none;align-items:center;justify-content:center;padding:18px}
+.empty .ico{font-size:32px;margin:0 auto 12px;width:64px;height:64px;border-radius:20px;background:var(--surface2);color:var(--gold);display:grid;place-items:center}
+
+/* ---------- overlays ---------- */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,8,10,.72);z-index:1000;display:none;align-items:center;justify-content:center;padding:18px}
 .modal-overlay.open{display:flex;animation:fade .18s ease}
-.modal{background:var(--surface);border:1px solid var(--border2);border-radius:18px;padding:24px;width:100%;max-width:600px;max-height:82vh;overflow-y:auto;box-shadow:var(--shadow);animation:in .22s ease}
-.modal-header{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}
-.modal-close{background:none;border:none;color:var(--text3);font-size:20px;cursor:pointer;line-height:1}
-#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:2000;display:flex;flex-direction:column;gap:9px;align-items:center;pointer-events:none;width:calc(100% - 32px);max-width:430px}
-.toast{background:var(--surface);border:1px solid var(--border2);border-left:3px solid var(--gold);border-radius:11px;padding:12px 16px;font-size:13.5px;box-shadow:var(--shadow);animation:in .2s ease}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:24px;padding:24px;width:100%;max-width:600px;max-height:82vh;overflow-y:auto;box-shadow:var(--shadow);animation:in .22s ease}
+.modal-header{font-family:var(--display);font-size:19px;font-weight:700;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}
+.modal-close{background:none;border:none;color:var(--text3);font-size:20px;cursor:pointer;line-height:1;padding:6px}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;z-index:2000;display:flex;flex-direction:column;gap:9px;align-items:center;pointer-events:none;width:calc(100% - 32px);max-width:430px}
+.toast{background:var(--surface);border:1px solid var(--border2);border-left:3px solid var(--gold);border-radius:var(--r-sm);padding:12px 16px;font-size:14px;box-shadow:var(--shadow);animation:in .2s ease}
 .toast.ok{border-left-color:var(--done)}.toast.err{border-left-color:var(--undone)}
-#mobileNav{display:none;position:fixed;inset:auto 0 0 0;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--border);z-index:400;padding-bottom:env(safe-area-inset-bottom)}
+#mobileNav{display:none;position:fixed;inset:auto 0 0 0;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--border);z-index:400;padding-bottom:env(safe-area-inset-bottom)}
 #mobileNav .row{display:flex}
-.mnav{flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;color:var(--text3);font-size:9.5px;font-weight:600}
-.mnav span.i{font-size:20px}
+.mnav{position:relative;flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:62px;padding:8px 2px;color:var(--text3);font-size:11.5px;font-weight:600}
+.mnav span.i{display:grid;place-items:center;width:46px;height:28px;border-radius:99px;font-size:21px;transition:background .2s}
 .mnav.active{color:var(--gold)}
-/* QUIZ + CARDS */
-.q-option{display:block;width:100%;text-align:left;padding:13px 15px;border-radius:11px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-size:14px;cursor:pointer;margin-bottom:9px;transition:border-color .15s,background .15s}
+.mnav.active span.i{background:var(--gold-dim)}
+.exdot{position:absolute;top:6px;right:calc(50% - 18px);width:9px;height:9px;border-radius:50%;background:var(--undone)}
+
+/* ---------- quiz + cards ---------- */
+.q-option{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:var(--r-sm);border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-size:15px;cursor:pointer;margin-bottom:9px;transition:border-color .15s,background .15s}
 .q-option:hover{border-color:var(--gold)}
 .q-option.right{border-color:var(--done);background:color-mix(in srgb,var(--done) 13%,transparent)}
 .q-option.wrong{border-color:var(--undone);background:color-mix(in srgb,var(--undone) 13%,transparent)}
 .q-option:disabled{cursor:default}
-.flash{perspective:1200px;height:210px;margin-bottom:14px}
+.flash{perspective:1200px;height:220px;margin-bottom:14px}
 .flash-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
 .flash.flipped .flash-inner{transform:rotateY(180deg)}
-.flash-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);border:1px solid var(--border2);background:var(--surface2);display:grid;place-items:center;padding:24px;text-align:center;font-size:16px;line-height:1.6}
-.flash-face.back{transform:rotateY(180deg);background:var(--gold-glow);border-color:var(--gold-dim)}
-.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
-.badge{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:13px 8px;text-align:center;opacity:.4;filter:grayscale(1)}
-.badge.on{opacity:1;filter:none;border-color:var(--gold-dim);background:var(--gold-glow)}
-.badge .e{font-size:24px}
-.badge .n{font-size:11px;font-weight:600;margin-top:4px}
-.badge .d{font-size:9.5px;color:var(--text3);line-height:1.3;margin-top:2px}
-@keyframes in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.flash-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);border:1px solid var(--border2);background:var(--surface2);display:grid;place-items:center;padding:24px;text-align:center;font-size:17px;line-height:1.6}
+.flash-face.back{transform:rotateY(180deg);background:var(--surface);border-color:var(--gold)}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.badge{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px 8px;text-align:center;color:var(--text3)}
+.badge.on{color:var(--text);border-color:var(--reward);background:color-mix(in srgb,var(--reward) 9%,transparent)}
+.badge .e{font-size:26px}.badge.on .e{color:var(--reward)}
+.badge .n{font-size:12px;font-weight:600;margin-top:4px}
+.badge .d{font-size:11px;color:var(--text3);line-height:1.3;margin-top:2px}
+
+/* ---------- messages ---------- */
+.msg-split{display:flex;min-height:58vh}
+#exConvList{width:260px;flex-shrink:0;border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto}
+#exThreadWrap{flex:1;display:flex;flex-direction:column;min-width:0}
+.thread-back{display:none}
+
+/* ---------- landing ---------- */
+#landing{position:fixed;inset:0;z-index:900;background:var(--bg);overflow-y:auto}
+#landing .hero{display:grid;grid-template-columns:minmax(0,1fr) 460px;min-height:100%}
+.brandcol{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:56px clamp(28px,6vw,96px)}
+.land-brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:28px;font-weight:700}
+.land-brand span span{color:var(--gold)}
+.land-h1{font-family:var(--display);font-size:clamp(34px,4.6vw,62px);font-weight:700;line-height:1.04;letter-spacing:-1.8px;max-width:13ch}
+.land-sub{font-size:17px;color:var(--text2);max-width:48ch;line-height:1.7}
+.land-demo{max-width:600px}
+.land-demo .seg{cursor:default}
+.land-demo p{font-size:12.5px;color:var(--text3);margin-top:8px}
+.land-feats{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:500;color:var(--text2)}
+.land-feats>div{display:flex;align-items:center;gap:8px}
+.land-feats .ic{color:var(--gold);font-size:18px}
+.authcol{background:var(--surface);border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:40px}
+
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+
+@media(max-width:1180px){.today-grid{grid-template-columns:1fr}.timer{flex-direction:row;flex-wrap:wrap;text-align:left}}
 @media(max-width:860px){
-  .sidebar{transform:translateX(-100%);width:78vw;max-width:290px;box-shadow:var(--shadow)}
-  .sidebar.open{transform:none}
-  .main{margin-left:0;padding:12px 15px 96px;max-width:100%}
+  .sidebar{transform:translateX(-100%);visibility:hidden;width:82vw;max-width:300px;box-shadow:var(--shadow)}
+  .sidebar.open{transform:none;visibility:visible}
+  .main{margin-left:0;padding:8px 16px 104px;max-width:100%}
   .mobile-header{display:flex}#mobileNav{display:block}
-  .page-header{font-size:20px}.page-sub{font-size:12.5px;margin-bottom:14px}
-  .card{padding:15px;border-radius:12px}
-  .form-row{grid-template-columns:1fr}
-  .stats-row{grid-template-columns:1fr 1fr;gap:9px}
-  .stat-num{font-size:25px}.streak-num{font-size:46px}
-  .msg{max-width:92%}.chat-shell{height:calc(100vh - 235px)}
-  .dot{width:32px;height:32px}.week-grid{gap:4px}
-  th,td{padding:8px 9px;font-size:12px}
-  #landing .hero{grid-template-columns:1fr!important;padding:26px 18px!important}
-  #landing .brandcol{display:none}
+  .page-header{font-size:26px}.page-sub{font-size:13.5px;margin-bottom:16px}
+  .card{padding:16px}
+  .day{padding:18px;border-radius:20px}.day-big{font-size:38px}
+  .form-row{grid-template-columns:1fr;gap:0}
+  .stats-row{grid-template-columns:1fr 1fr;gap:10px}
+  .stat-num{font-size:26px}.streak-num{font-size:50px}
+  .msg{max-width:92%}.chat-shell{height:calc(100dvh - 250px)}
+  .dot{width:34px;height:34px}.week-grid{gap:4px}
+  th,td{padding:8px 9px;font-size:12.5px}
+  #exConvList{width:100%;border-right:0}
+  #exThreadWrap{display:none}
+  .msg-split.thread-open #exConvList{display:none}
+  .msg-split.thread-open #exThreadWrap{display:flex}
+  .thread-back{display:grid}
+  #landing .hero{display:flex;flex-direction:column}
+  .brandcol{padding:28px 22px 22px;gap:16px}
+  .land-h1{font-size:34px;letter-spacing:-1px}
+  .land-sub,.land-feats,.land-demo{display:none}
+  .authcol{flex:1;border-left:0;border-top:1px solid var(--border);border-radius:28px 28px 0 0;padding:24px 22px 36px;align-items:flex-start}
 }
+@media(max-width:520px){.day-facts{width:100%}.day-fact{flex:1}.seg{padding:0 4px;font-size:0}}
 </style>
 </head>
 <body>
+<!-- Ikonkalar: Lucide (ISC litsenziyasi) -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1" /> <path d="M22 16v-1a3 3 0 0 0-3-3h-4" /> <circle cx="16" cy="5" r="3" /> <circle cx="8" cy="11" r="3" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-send-horizontal" viewBox="0 0 24 24"><path d="M22 12H6" /> <path d="M3.1 5.43a1 1 0 0 1 1.28-1.35l17 7a1 1 0 0 1 0 1.84l-17 7a1 1 0 0 1-1.28-1.35l2.5-5.28a3 3 0 0 0 0-2.58z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol><symbol id="i-coins" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /> <path d="M15 6h1v4" /> <path d="m6.134 14.768.866-.5 2 3.464" /> <circle cx="16" cy="8" r="6" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /> <path d="M5 21h14" /></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></symbol><symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <line x1="22" x2="18" y1="12" y2="12" /> <line x1="6" x2="2" y1="12" y2="12" /> <line x1="12" x2="12" y1="6" y2="2" /> <line x1="12" x2="12" y1="22" y2="18" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2" /> <path d="M14 2v2" /> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /> <path d="M6 2v2" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /></symbol><symbol id="i-dna" viewBox="0 0 24 24"><path d="m10 16 1.5 1.5" /> <path d="m14 8-1.5-1.5" /> <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" /> <path d="m16.5 10.5 1 1" /> <path d="m17 6-2.891-2.891" /> <path d="M2 15c6.667-6 13.333 0 20-6" /> <path d="m20 9 .891.891" /> <path d="M3.109 14.109 4 15" /> <path d="m6.5 12.5 1 1" /> <path d="m7 18 2.891 2.891" /> <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" /></symbol><symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol><symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" /> <path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5" /> <path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5" /></symbol><symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol></svg>
+<a class="skip" href="#main" data-i18n="a11y.skip">Asosiy qismga o'tish</a>
 
 <!-- ================= LANDING / LOGIN ================= -->
-<div id="landing" style="position:fixed;inset:0;z-index:9999;display:none;background:var(--bg);overflow-y:auto">
-  <div class="hero" style="display:grid;grid-template-columns:1fr 470px;min-height:100%">
-    <div class="brandcol" style="display:flex;flex-direction:column;justify-content:center;padding:60px;gap:30px">
-      <div style="display:flex;align-items:center;gap:14px">
-        <div class="logo-icon" style="width:54px;height:54px;border-radius:16px;font-size:28px">&#9889;</div>
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700">Study<span style="color:var(--gold)">AI</span></div>
+<div id="landing" style="display:none">
+  <div class="hero">
+    <div class="brandcol">
+      <div class="land-brand"><div class="logo-icon"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></div><span>Study<span>AI</span></span></div>
+      <h1 class="land-h1" data-i18n="land.h1">Rejadan natijagacha — bitta joyda.</h1>
+      <p class="land-sub" data-i18n="land.sub">Kunlik vazifa qo'ying, AI'dan reja so'rang, o'zingizga test tuzdiring, kartochkalarda takrorlang va natijangizni grafikda ko'ring.</p>
+      <div class="land-demo" aria-hidden="true">
+        <div class="day-line"><div class="seg done" style="--h:1.5;display:flex;align-items:center">IELTS Reading</div><div class="seg done" style="--h:1;display:flex;align-items:center">SAT Math</div><div class="seg half" style="--h:1;display:flex;align-items:center">Essay</div><div class="seg free" style="--h:1.5"></div></div>
+        <p data-i18n="land.demo">Namuna: sizning kuningiz shunday ko'rinadi.</p>
       </div>
-      <div style="font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;line-height:1.2;max-width:520px;letter-spacing:-1px" data-i18n="land.h1">Rejadan natijagacha — bitta joyda.</div>
-      <div style="font-size:16px;color:var(--text2);max-width:460px;line-height:1.7" data-i18n="land.sub">Kunlik vazifa qo'ying, AI'dan reja so'rang, o'zingizga test tuzdiring, kartochkalarda takrorlang va natijangizni grafikda ko'ring.</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px">
-        <div style="display:flex;gap:12px;align-items:center"><div style="width:38px;height:38px;border-radius:11px;background:var(--gold-dim);display:grid;place-items:center">&#129302;</div><div style="font-size:13.5px;font-weight:600" data-i18n="land.f1">AI mentor va reja</div></div>
-        <div style="display:flex;gap:12px;align-items:center"><div style="width:38px;height:38px;border-radius:11px;background:var(--gold-dim);display:grid;place-items:center">&#128221;</div><div style="font-size:13.5px;font-weight:600" data-i18n="land.f2">Test va flashcard</div></div>
-        <div style="display:flex;gap:12px;align-items:center"><div style="width:38px;height:38px;border-radius:11px;background:var(--gold-dim);display:grid;place-items:center">&#128293;</div><div style="font-size:13.5px;font-weight:600" data-i18n="land.f3">Streak va XP</div></div>
-        <div style="display:flex;gap:12px;align-items:center"><div style="width:38px;height:38px;border-radius:11px;background:var(--gold-dim);display:grid;place-items:center">&#128241;</div><div style="font-size:13.5px;font-weight:600" data-i18n="land.f4">Offline ishlaydi</div></div>
-      </div>
+      <div class="land-feats"><div><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg><span data-i18n="land.f1">AI mentor va reja</span></div><div><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="land.f2">Test va flashcard</span></div><div><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg><span data-i18n="land.f3">Streak va XP</span></div><div><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg><span data-i18n="land.f4">Offline ishlaydi</span></div></div>
     </div>
-
-    <div style="background:var(--surface);border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:40px">
-      <div style="width:100%;max-width:340px">
+    <div class="authcol">
+      <div style="width:100%;max-width:340px;margin:0 auto">
         <div style="display:flex;justify-content:flex-end;margin-bottom:18px">
           <div class="chips"><button class="chip" onclick="setLang('uz')" id="lang-uz">UZ</button><button class="chip" onclick="setLang('en')" id="lang-en">EN</button></div>
         </div>
         <div id="loginStep1">
-          <div style="font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:700" data-i18n="login.title">Xush kelibsiz</div>
+          <div style="font-family:var(--display);font-size:23px;font-weight:700" data-i18n="login.title">Xush kelibsiz</div>
           <div style="font-size:13.5px;color:var(--text2);margin:6px 0 24px" data-i18n="login.sub">Hisob oching — natijalaringiz saqlanib boradi.</div>
           <button class="btn" onclick="handleGoogleLogin()" style="width:100%;padding:14px;background:var(--surface2);border:1px solid var(--border2);color:var(--text);font-size:14.5px">
             <svg width="19" height="19" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09A6.6 6.6 0 0 1 5.49 12c0-.73.13-1.43.35-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.78.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
@@ -274,19 +354,19 @@ tr:last-child td{border:none}
           </button>
           <button class="btn btn-ghost" onclick="guestLogin()" style="width:100%;margin-top:10px" data-i18n="login.guest">Hisobsiz sinab ko'rish</button>
           <div id="loginInstallBtn" style="display:none;margin-top:18px">
-            <button class="btn btn-gold" onclick="installApp()" style="width:100%" data-i18n="login.install">&#128242; Ilovani o'rnatish</button>
+            <button class="btn btn-gold" onclick="installApp()" style="width:100%" data-i18n="login.install">Ilovani o'rnatish</button>
           </div>
           <div style="text-align:center;font-size:11px;color:var(--text3);margin-top:24px">&#169; StudyAI — Axmadov Azizbek</div>
         </div>
         <div id="loginStep2" style="display:none">
           <div style="display:flex;align-items:center;gap:13px;margin-bottom:20px">
             <div class="user-avatar" id="googleAvatar" style="width:46px;height:46px">A</div>
-            <div><div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700" id="googleWelcome">Salom!</div>
+            <div><div style="font-family:var(--display);font-size:18px;font-weight:700" id="googleWelcome">Salom!</div>
             <div style="font-size:12.5px;color:var(--text2)" data-i18n="login.fill">Profilingizni to'ldiring</div></div>
           </div>
-          <div class="form-group"><label class="form-label" data-i18n="f.name">Ism</label><input id="regName" placeholder="Azizbek"></div>
-          <div class="form-group"><label class="form-label" data-i18n="f.surname">Familiya</label><input id="regSurname" placeholder="Axmadov"></div>
-          <div class="form-group"><label class="form-label" data-i18n="f.goal">Asosiy maqsad</label><input id="regGoal" placeholder="IELTS 7.0"></div>
+          <div class="form-group"><label class="form-label" for="regName" data-i18n="f.name">Ism</label><input id="regName" placeholder="Azizbek"></div>
+          <div class="form-group"><label class="form-label" for="regSurname" data-i18n="f.surname">Familiya</label><input id="regSurname" placeholder="Axmadov"></div>
+          <div class="form-group"><label class="form-label" for="regGoal" data-i18n="f.goal">Asosiy maqsad</label><input id="regGoal" placeholder="IELTS 7.0"></div>
           <div class="form-group"><label class="form-label"><span data-i18n="f.age">Yosh</span>: <b id="ageDisplay" style="color:var(--gold)">18</b></label>
             <input type="range" id="ageSlider" min="10" max="45" value="18" style="padding:0;background:transparent;border:none;accent-color:var(--gold)" oninput="document.getElementById('ageDisplay').textContent=this.value"></div>
           <button class="btn btn-gold" style="width:100%;padding:13px;margin-top:6px" onclick="completeRegistration()" data-i18n="login.start">Boshlash</button>
@@ -300,27 +380,27 @@ tr:last-child td{border:none}
 <div class="mobile-overlay" id="mobileOverlay" onclick="closeSidebar()"></div>
 
 <div class="app">
-<aside class="sidebar" id="sidebar">
+<aside class="sidebar" id="sidebar" aria-label="Menyu">
   <div class="sidebar-top">
-    <div class="logo"><div class="logo-icon">&#9889;</div>
+    <div class="logo"><div class="logo-icon"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></div>
       <div><div class="logo-text">Study<span>AI</span></div><div class="logo-badge">v5.0</div></div></div>
   </div>
   <nav class="sidebar-nav">
     <div class="nav-section" data-i18n="nav.g1">Asosiy</div>
-    <div class="nav-item active" data-page="today" onclick="go('today')"><span class="nav-icon">&#128197;</span> <span data-i18n="nav.today">Bugun</span></div>
-    <div class="nav-item" data-page="chat" onclick="go('chat')"><span class="nav-icon">&#128172;</span> <span data-i18n="nav.chat">AI chat</span></div>
-    <div class="nav-item" data-page="learn" onclick="go('learn')"><span class="nav-icon">&#129504;</span> <span data-i18n="nav.learn">Bilim mashqi</span><span class="nav-badge" id="dueBadge" style="display:none">0</span></div>
+    <button type="button" class="nav-item active" data-page="today" onclick="go('today')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg></span> <span data-i18n="nav.today">Bugun</span></button>
+    <button type="button" class="nav-item" data-page="chat" onclick="go('chat')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg></span> <span data-i18n="nav.chat">AI chat</span></button>
+    <button type="button" class="nav-item" data-page="learn" onclick="go('learn')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></span> <span data-i18n="nav.learn">Bilim mashqi</span><span class="nav-badge" id="dueBadge" style="display:none">0</span></button>
     <div class="nav-section" data-i18n="nav.g2">Rejalashtirish</div>
-    <div class="nav-item" data-page="plan" onclick="go('plan')"><span class="nav-icon">&#127919;</span> <span data-i18n="nav.plan">Reja</span></div>
+    <button type="button" class="nav-item" data-page="plan" onclick="go('plan')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span> <span data-i18n="nav.plan">Reja</span></button>
     <div class="nav-section" data-i18n="nav.g3">Tahlil</div>
-    <div class="nav-item" data-page="stats" onclick="go('stats')"><span class="nav-icon">&#128202;</span> <span data-i18n="nav.stats">Statistika</span></div>
-    <div class="nav-item" data-page="history" onclick="go('history')"><span class="nav-icon">&#128218;</span> <span data-i18n="nav.history">Tarix</span></div>
+    <button type="button" class="nav-item" data-page="stats" onclick="go('stats')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg></span> <span data-i18n="nav.stats">Statistika</span></button>
+    <button type="button" class="nav-item" data-page="history" onclick="go('history')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg></span> <span data-i18n="nav.history">Tarix</span></button>
     <div class="nav-section" data-i18n="nav.g4">Tizim</div>
-    <div class="nav-item" data-page="about" onclick="go('about')"><span class="nav-icon">&#128196;</span> <span data-i18n="nav.about">Loyiha haqida</span></div>
-    <div class="nav-item" data-page="settings" onclick="go('settings')"><span class="nav-icon">&#9881;</span> <span data-i18n="nav.settings">Sozlamalar</span></div>
+    <button type="button" class="nav-item" data-page="about" onclick="go('about')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span> <span data-i18n="nav.about">Loyiha haqida</span></button>
+    <button type="button" class="nav-item" data-page="settings" onclick="go('settings')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></span> <span data-i18n="nav.settings">Sozlamalar</span></button>
   </nav>
   <div class="sidebar-bottom">
-    <button class="btn btn-ghost btn-sm" id="installBtn" onclick="installApp()" style="display:none;width:100%;margin-bottom:9px" data-i18n="login.install">&#128242; Ilovani o'rnatish</button>
+    <button class="btn btn-ghost btn-sm" id="installBtn" onclick="installApp()" style="display:none;width:100%;margin-bottom:9px" data-i18n="login.install">Ilovani o'rnatish</button>
     <div class="user-card">
       <div class="user-avatar" id="sidebarAvatar">A</div>
       <div style="min-width:0;flex:1">
@@ -332,11 +412,11 @@ tr:last-child td{border:none}
   </div>
 </aside>
 
-<main class="main">
+<main class="main" id="main" tabindex="-1">
 <div class="mobile-header">
   <div style="display:flex;align-items:center;gap:10px">
-    <button class="hamburger" onclick="openSidebar()" aria-label="Menu">&#9776;</button>
-    <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700">Study<span style="color:var(--gold)">AI</span></div>
+    <button class="hamburger" onclick="openSidebar()" aria-label="Menyu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <div style="font-family:var(--display);font-size:17px;font-weight:700">Study<span style="color:var(--gold)">AI</span></div>
   </div>
   <div style="font-size:12px;color:var(--text3)" id="mobileDate"></div>
 </div>
@@ -346,30 +426,17 @@ tr:last-child td{border:none}
   <h1 class="page-header" data-i18n="today.h">Bugungi vazifalar</h1>
   <div class="page-sub" id="todayDate"></div>
 
-  <div class="card">
-    <div class="card-title" data-i18n="today.new">Yangi vazifa</div>
-    <div class="form-row">
-      <div class="form-group"><label class="form-label" data-i18n="f.taskname">Nomi</label><input id="taskName" placeholder="IELTS Reading" onkeydown="if(event.key==='Enter')addTask()"></div>
-      <div class="form-group"><label class="form-label" data-i18n="f.hours">Necha soat</label><input id="taskHours" type="number" min="0.25" max="14" step="0.25" placeholder="1.5" onkeydown="if(event.key==='Enter')addTask()"></div>
+  <div class="day">
+    <div class="day-top">
+      <div class="day-big"><span id="dayHours">0</span> <small id="dayTarget"></small></div>
+      <div class="day-facts">
+        <div class="day-fact"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg><b id="dayStreak">0</b><span data-i18n="day.streak">kun ketma-ket</span></div>
+        <div class="day-fact"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><b id="dayXp">0</b><span>XP</span></div>
+      </div>
     </div>
-    <div class="form-group"><label class="form-label" data-i18n="f.note">Izoh</label><input id="taskNote" placeholder="Cambridge 18, Test 2" onkeydown="if(event.key==='Enter')addTask()"></div>
-    <div style="display:flex;gap:9px;flex-wrap:wrap">
-      <button class="btn btn-gold" onclick="addTask()" data-i18n="today.add">Qo'shish</button>
-      <button class="btn btn-ghost" id="dailyAiBtn" onclick="generateDaily()" data-i18n="today.ai">&#129302; AI jadval tuzsin</button>
-    </div>
-  </div>
-
-  <div class="ai-box" id="dailyAiBox">
-    <div class="ai-head"><span>&#129302; <span data-i18n="today.aibox">AI kunlik jadval</span></span>
-      <span style="display:flex;gap:8px">
-        <button class="btn btn-ghost btn-sm" onclick="importAiTasks()" data-i18n="today.import">Vazifalarga qo'shish</button>
-        <button class="btn btn-ghost btn-sm" onclick="hide('dailyAiBox')" data-i18n="btn.close">Yopish</button>
-      </span></div>
-    <div class="ai-content" id="dailyAiText"></div>
-  </div>
-
-  <div class="card" id="todayProgress" style="display:none">
-    <div class="card-title" data-i18n="today.res">Bugungi natija</div>
+    <div class="day-line" id="dayLine"></div>
+    <div class="day-note" id="dayNote"></div>
+  <div id="todayProgress" style="display:none">
     <div class="progress-label"><span id="progLabel">0 / 0</span><span id="progPct" style="color:var(--gold);font-weight:700">0%</span></div>
     <div class="progress-bar"><div class="progress-fill" id="progBar" style="width:0"></div></div>
     <div style="display:flex;gap:18px;margin-top:12px;font-size:12.5px;flex-wrap:wrap">
@@ -380,17 +447,29 @@ tr:last-child td{border:none}
     </div>
   </div>
 
+  </div>
+  <div class="today-grid">
+  <div>
   <div class="card">
-    <div class="card-title" data-i18n="today.timer">Fokus taymeri</div>
-    <div class="timer">
-      <div class="timer-ring" id="timerRing"><div id="timerIcon">&#127813;</div></div>
-      <div><div class="timer-clock" id="timerClock">25:00</div>
-        <div style="font-size:12.5px;color:var(--text3)" id="timerLabel" data-i18n="timer.work">25 daqiqa diqqat, 5 daqiqa dam</div></div>
-      <div style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap">
-        <button class="btn btn-gold btn-sm" id="timerToggle" onclick="toggleTimer()" data-i18n="timer.start">Boshlash</button>
-        <button class="btn btn-ghost btn-sm" onclick="resetTimer()" data-i18n="timer.reset">Qayta</button>
-      </div>
+    <div class="card-title" data-i18n="today.new">Yangi vazifa</div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label" for="taskName" data-i18n="f.taskname">Nomi</label><input id="taskName" placeholder="IELTS Reading" onkeydown="if(event.key==='Enter')addTask()"></div>
+      <div class="form-group"><label class="form-label" for="taskHours" data-i18n="f.hours">Necha soat</label><input id="taskHours" type="number" min="0.25" max="14" step="0.25" placeholder="1.5" onkeydown="if(event.key==='Enter')addTask()"></div>
     </div>
+    <div class="form-group"><label class="form-label" for="taskNote" data-i18n="f.note">Izoh</label><input id="taskNote" placeholder="Cambridge 18, Test 2" onkeydown="if(event.key==='Enter')addTask()"></div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="btn btn-gold" onclick="addTask()" data-i18n="today.add">Qo'shish</button>
+      <button class="btn btn-ghost" id="dailyAiBtn" onclick="generateDaily()" ><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><span data-i18n="today.ai">AI jadval tuzsin</span></button>
+    </div>
+  </div>
+
+  <div class="ai-box" id="dailyAiBox">
+    <div class="ai-head"><span><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg> <span data-i18n="today.aibox">AI kunlik jadval</span></span>
+      <span style="display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm" onclick="importAiTasks()" data-i18n="today.import">Vazifalarga qo'shish</button>
+        <button class="btn btn-ghost btn-sm" onclick="hide('dailyAiBox')" data-i18n="btn.close">Yopish</button>
+      </span></div>
+    <div class="ai-content" id="dailyAiText"></div>
   </div>
 
   <div class="section-title"><span data-i18n="today.list">Ro'yxat</span> <span id="taskCount" style="color:var(--gold)"></span></div>
@@ -401,6 +480,23 @@ tr:last-child td{border:none}
     <button class="chip" data-f="undone" onclick="setTaskFilter('undone',this)" data-i18n="s.undone">Bajarilmadi</button>
   </div>
   <div id="tasksList"></div>
+  </div>
+  <div>
+  <div class="card">
+    <div class="card-title" data-i18n="today.timer">Fokus taymeri</div>
+    <div class="timer">
+      <div class="timer-ring" id="timerRing"><div id="timerIcon"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg></div></div>
+      <div><div class="timer-clock" id="timerClock">25:00</div>
+        <div style="font-size:12.5px;color:var(--text3)" id="timerLabel" data-i18n="timer.work">25 daqiqa diqqat, 5 daqiqa dam</div></div>
+      <div style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap">
+        <button class="btn btn-gold btn-sm" id="timerToggle" onclick="toggleTimer()" data-i18n="timer.start">Boshlash</button>
+        <button class="btn btn-ghost btn-sm" onclick="resetTimer()" data-i18n="timer.reset">Qayta</button>
+      </div>
+    </div>
+  </div>
+
+  </div>
+  </div>
 </section>
 
 <!-- ===== CHAT ===== -->
@@ -412,7 +508,7 @@ tr:last-child td{border:none}
     <div class="chat-input-row">
       <textarea id="chatInput" rows="1" data-ph="chat.ph" placeholder="Savolingizni yozing…"
         onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}" oninput="autoGrow(this)"></textarea>
-      <button class="chat-send" id="chatSendBtn" onclick="sendChat()" aria-label="Send">&#10148;</button>
+      <button class="chat-send" id="chatSendBtn" onclick="sendChat()" aria-label="Yuborish"><svg class="ic" aria-hidden="true"><use href="#i-send-horizontal"/></svg></button>
     </div>
   </div>
   <div style="display:flex;justify-content:flex-end;gap:8px">
@@ -433,13 +529,13 @@ tr:last-child td{border:none}
   <div id="learn-quiz">
     <div class="card" id="quizSetup">
       <div class="card-title" data-i18n="quiz.new">Yangi test</div>
-      <div class="form-group"><label class="form-label" data-i18n="quiz.topic">Mavzu yoki matn</label>
+      <div class="form-group"><label class="form-label" for="quizTopic" data-i18n="quiz.topic">Mavzu yoki matn</label>
         <textarea id="quizTopic" rows="3" data-ph="quiz.ph" placeholder="Mavzu yozing yoki konspektingizni shu yerga tashlang"></textarea>
         <div class="hint" data-i18n="quiz.hint">Matn qo'ysangiz, savollar aynan shu matndan tuziladi.</div></div>
       <div class="form-row">
-        <div class="form-group"><label class="form-label" data-i18n="quiz.count">Savollar soni</label>
+        <div class="form-group"><label class="form-label" for="quizCount" data-i18n="quiz.count">Savollar soni</label>
           <select id="quizCount"><option>5</option><option selected>8</option><option>12</option></select></div>
-        <div class="form-group"><label class="form-label" data-i18n="quiz.level">Daraja</label>
+        <div class="form-group"><label class="form-label" for="quizLevel" data-i18n="quiz.level">Daraja</label>
           <select id="quizLevel"><option value="oson" data-i18n="quiz.easy">Oson</option><option value="o'rta" selected data-i18n="quiz.mid">O'rta</option><option value="qiyin" data-i18n="quiz.hard">Qiyin</option></select></div>
       </div>
       <button class="btn btn-gold" id="quizBtn" onclick="makeQuiz()" data-i18n="quiz.make">Test tuzish</button>
@@ -497,33 +593,33 @@ tr:last-child td{border:none}
 
   <div id="plan-long">
     <div class="card">
-      <div class="form-group"><label class="form-label" data-i18n="f.goal">Maqsad</label><textarea id="goal" rows="2" placeholder="IELTS 7.0"></textarea></div>
-      <div class="form-group"><label class="form-label" data-i18n="f.level">Hozirgi daraja</label><textarea id="current" rows="2" placeholder="A2, grammatika zaif, kuniga 1 soat"></textarea></div>
+      <div class="form-group"><label class="form-label" for="goal" data-i18n="f.goal">Maqsad</label><textarea id="goal" rows="2" placeholder="IELTS 7.0"></textarea></div>
+      <div class="form-group"><label class="form-label" for="current" data-i18n="f.level">Hozirgi daraja</label><textarea id="current" rows="2" placeholder="A2, grammatika zaif, kuniga 1 soat"></textarea></div>
       <div class="form-row">
-        <div class="form-group"><label class="form-label" data-i18n="f.perday">Kuniga soat</label><input id="hours" type="number" min="0.5" max="16" step="0.5" placeholder="3"></div>
-        <div class="form-group"><label class="form-label" data-i18n="f.deadline">Mo'ljal</label><input id="deadline" placeholder="6 oy"></div>
+        <div class="form-group"><label class="form-label" for="hours" data-i18n="f.perday">Kuniga soat</label><input id="hours" type="number" min="0.5" max="16" step="0.5" placeholder="3"></div>
+        <div class="form-group"><label class="form-label" for="deadline" data-i18n="f.deadline">Mo'ljal</label><input id="deadline" placeholder="6 oy"></div>
       </div>
       <div style="display:flex;gap:9px;flex-wrap:wrap">
         <button class="btn btn-gold" id="analyzeBtn" onclick="analyzePlan()" data-i18n="plan.run">Tahlil qilish</button>
         <button class="btn btn-ghost" onclick="clearLongForm()" data-i18n="btn.clear">Tozalash</button>
       </div>
     </div>
-    <div class="ai-box" id="aiResult"><div class="ai-head"><span>&#129302; <span data-i18n="plan.t1">Holat tahlili</span></span>
+    <div class="ai-box" id="aiResult"><div class="ai-head"><span><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg> <span data-i18n="plan.t1">Holat tahlili</span></span>
       <button class="btn btn-ghost btn-sm" onclick="copyText('aiText')" data-i18n="btn.copy">Nusxa</button></div>
       <div class="ai-content" id="aiText"></div></div>
   </div>
 
   <div id="plan-ideal" style="display:none">
     <div class="card">
-      <div class="form-group"><label class="form-label" data-i18n="f.goal">Maqsad</label><textarea id="idealGoal" rows="2" placeholder="Python backend dasturchi"></textarea></div>
+      <div class="form-group"><label class="form-label" for="idealGoal" data-i18n="f.goal">Maqsad</label><textarea id="idealGoal" rows="2" placeholder="Python backend dasturchi"></textarea></div>
       <div class="form-row">
-        <div class="form-group"><label class="form-label" data-i18n="f.level">Hozirgi daraja</label><input id="idealCurrent" placeholder="Boshlang'ich"></div>
-        <div class="form-group"><label class="form-label" data-i18n="f.months">Muddat (oy)</label><input id="idealMonths" type="number" min="1" max="36" placeholder="6"></div>
+        <div class="form-group"><label class="form-label" for="idealCurrent" data-i18n="f.level">Hozirgi daraja</label><input id="idealCurrent" placeholder="Boshlang'ich"></div>
+        <div class="form-group"><label class="form-label" for="idealMonths" data-i18n="f.months">Muddat (oy)</label><input id="idealMonths" type="number" min="1" max="36" placeholder="6"></div>
       </div>
-      <div class="form-group"><label class="form-label" data-i18n="f.perday">Kuniga soat</label><input id="idealHours" type="number" min="1" max="14" step="0.5" placeholder="3"></div>
+      <div class="form-group"><label class="form-label" for="idealHours" data-i18n="f.perday">Kuniga soat</label><input id="idealHours" type="number" min="1" max="14" step="0.5" placeholder="3"></div>
       <button class="btn btn-gold" id="idealBtn" onclick="generateIdealPlan()" data-i18n="plan.make">Reja yaratish</button>
     </div>
-    <div class="ai-box" id="idealPlanResult"><div class="ai-head"><span>&#10024; <span data-i18n="plan.t2">Ideal reja</span></span>
+    <div class="ai-box" id="idealPlanResult"><div class="ai-head"><span><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg> <span data-i18n="plan.t2">Ideal reja</span></span>
       <button class="btn btn-ghost btn-sm" onclick="copyText('idealPlanText')" data-i18n="btn.copy">Nusxa</button></div>
       <div class="ai-content" id="idealPlanText"></div><div id="weekGridContainer"></div></div>
   </div>
@@ -542,7 +638,7 @@ tr:last-child td{border:none}
 
   <div class="card">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap">
-      <div><div style="font-size:12px;color:var(--text3);font-weight:600">&#128293; Streak</div>
+      <div><div style="font-size:12px;color:var(--text3);font-weight:600">Streak</div>
         <div style="display:flex;align-items:baseline;gap:10px"><span class="streak-num" id="streakCount">0</span>
           <span style="color:var(--text2)" data-i18n="stats.days">kun ketma-ket</span></div>
         <div style="font-size:13px;color:var(--text2);margin-top:4px" id="streakMsg"></div></div>
@@ -576,7 +672,7 @@ tr:last-child td{border:none}
 
   <div class="card"><div class="card-title" data-i18n="stats.ai">AI tahlili</div>
     <button class="btn btn-gold" id="statsAiBtn" onclick="analyzeStats()" data-i18n="stats.aibtn">Haftalik tahlil olish</button>
-    <div class="ai-box" id="statsAiBox"><div class="ai-head"><span>&#129302; <span data-i18n="stats.ai">AI tahlili</span></span></div>
+    <div class="ai-box" id="statsAiBox"><div class="ai-head"><span><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg> <span data-i18n="stats.ai">AI tahlili</span></span></div>
       <div class="ai-content" id="statsAiText"></div></div></div>
 </section>
 
@@ -600,8 +696,8 @@ tr:last-child td{border:none}
   <h1 class="page-header" data-i18n="about.h">Loyiha haqida</h1>
   <div class="page-sub" data-i18n="about.sub">StudyAI nima qiladi, qanday qurilgan va kim yaratgan.</div>
   <div class="card" style="text-align:center;padding:30px">
-    <div class="logo-icon" style="width:72px;height:72px;border-radius:20px;font-size:34px;margin:0 auto 14px">&#9889;</div>
-    <div style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700">Study<span style="color:var(--gold)">AI</span></div>
+    <div class="logo-icon" style="width:72px;height:72px;border-radius:22px 22px 22px 8px;font-size:34px;margin:0 auto 14px"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></div>
+    <div style="font-family:var(--display);font-size:24px;font-weight:700">Study<span style="color:var(--gold)">AI</span></div>
     <div style="color:var(--text2);font-size:13px;margin-top:4px">v5.0</div>
     <div style="display:flex;gap:9px;justify-content:center;margin-top:16px;flex-wrap:wrap">
       <button class="btn btn-gold btn-sm" onclick="shareApp()" data-i18n="about.share">Do'stga ulashish</button>
@@ -636,16 +732,16 @@ tr:last-child td{border:none}
     <div class="hint" data-i18n="set.langhint">AI ham tanlangan tilda javob beradi.</div></div>
 
   <div class="card"><div class="card-title" data-i18n="set.theme">Ko'rinish</div>
-    <div class="chips"><button class="chip" id="theme-blue" onclick="setTheme('blue')" data-i18n="set.blue">Ko'k</button>
+    <div class="chips"><button class="chip" id="theme-blue" onclick="setTheme('blue')" data-i18n="set.blue">Lojuvard</button>
       <button class="chip" id="theme-dark" onclick="setTheme('dark')" data-i18n="set.dark">Qora</button>
       <button class="chip" id="theme-light" onclick="setTheme('light')" data-i18n="set.light">Oq</button></div></div>
 
   <div class="card"><div class="card-title" data-i18n="set.profile">Profil</div>
     <div class="form-row">
-      <div class="form-group"><label class="form-label" data-i18n="f.name">Ism</label><input id="userName"></div>
-      <div class="form-group"><label class="form-label" data-i18n="f.goal">Maqsad</label><input id="userGoal" placeholder="IELTS 7.0"></div>
+      <div class="form-group"><label class="form-label" for="userName" data-i18n="f.name">Ism</label><input id="userName"></div>
+      <div class="form-group"><label class="form-label" for="userGoal" data-i18n="f.goal">Maqsad</label><input id="userGoal" placeholder="IELTS 7.0"></div>
     </div>
-    <div class="form-group"><label class="form-label" data-i18n="set.target">Kunlik soat maqsadi</label><input id="userTarget" type="number" min="1" max="16" step="0.5" placeholder="3"></div>
+    <div class="form-group"><label class="form-label" for="userTarget" data-i18n="set.target">Kunlik soat maqsadi</label><input id="userTarget" type="number" min="1" max="16" step="0.5" placeholder="3"></div>
     <button class="btn btn-gold" onclick="saveUserInfo()" data-i18n="btn.save">Saqlash</button></div>
 
   <div class="card"><div class="card-title" data-i18n="set.cloud">Bulut zaxirasi</div>
@@ -675,27 +771,28 @@ tr:last-child td{border:none}
 </main>
 </div>
 
-<nav id="mobileNav"><div class="row">
-  <button class="mnav active" data-page="today" onclick="go('today')"><span class="i">&#128197;</span><span data-i18n="nav.today">Bugun</span></button>
-  <button class="mnav" data-page="chat" onclick="go('chat')"><span class="i">&#128172;</span><span data-i18n="nav.chat">Chat</span></button>
-  <button class="mnav" data-page="learn" onclick="go('learn')"><span class="i">&#129504;</span><span data-i18n="nav.learn">Mashq</span></button>
-  <button class="mnav" data-page="stats" onclick="go('stats')"><span class="i">&#128202;</span><span data-i18n="nav.stats">Statistika</span></button>
-  <button class="mnav" data-page="settings" onclick="go('settings')"><span class="i">&#9881;</span><span data-i18n="nav.settings">Sozlama</span></button>
+<nav id="mobileNav" aria-label="Asosiy menyu"><div class="row">
+  <button class="mnav active" data-page="today" onclick="go('today')"><span class="i"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg></span><span data-i18n="m.today">Bugun</span></button>
+  <button class="mnav" data-page="chat" onclick="go('chat')"><span class="i"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg></span><span data-i18n="m.chat">Chat</span></button>
+  <button class="mnav" data-page="learn" onclick="go('learn')"><span class="i"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></span><span data-i18n="m.learn">Mashq</span></button>
+  <button class="mnav" data-page="stats" onclick="go('stats')"><span class="i"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg></span><span data-i18n="m.stats">Statistika</span></button>
+  <button class="mnav" id="moreBtn" onclick="openSidebar()" aria-controls="sidebar"><span class="i"><svg class="ic" aria-hidden="true"><use href="#i-ellipsis"/></svg></span><span data-i18n="m.more">Yana</span><span class="exdot" id="exClubDot" style="display:none"></span><span class="exdot" id="exMsgDot" style="display:none"></span></button>
 </div></nav>
 
 <div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal"><div class="modal-header"><span id="modalTitle"></span>
-    <button class="modal-close" onclick="closeModal()">&#10005;</button></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-header"><span id="modalTitle"></span>
+    <button class="modal-close" aria-label="Yopish" onclick="closeModal()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <div id="modalContent" class="ai-content"></div></div>
 </div>
 
-<div id="toasts"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
 
 <script>
 /* ==================== I18N ==================== */
 const I18N = {
  uz:{}, // uz — HTML'dagi matnlar standart
  en:{
+  'm.today':'Today','m.chat':'Chat','m.learn':'Practice','m.stats':'Stats','m.more':'More','day.streak':'day streak','land.demo':'Example: this is what your day looks like.','a11y.skip':'Skip to content',
   'nav.g1':'Main','nav.g2':'Planning','nav.g3':'Insights','nav.g4':'System',
   'nav.today':'Today','nav.chat':'AI chat','nav.learn':'Practice','nav.plan':'Plan',
   'nav.stats':'Stats','nav.history':'History','nav.about':'About','nav.settings':'Settings',
@@ -703,11 +800,11 @@ const I18N = {
   'land.sub':'Add daily tasks, ask AI for a study plan, quiz yourself, review flashcards and watch your progress.',
   'land.f1':'AI mentor & plans','land.f2':'Quizzes & flashcards','land.f3':'Streaks & XP','land.f4':'Works offline',
   'login.title':'Welcome','login.sub':'Create an account — your progress is saved.','login.google':'Continue with Google',
-  'login.guest':'Try without an account','login.install':'📲 Install the app','login.fill':'Complete your profile','login.start':'Start',
+  'login.guest':'Try without an account','login.install':'Install the app','login.fill':'Complete your profile','login.start':'Start',
   'f.name':'First name','f.surname':'Last name','f.goal':'Main goal','f.age':'Age','f.taskname':'Title','f.hours':'Hours','f.note':'Note',
   'f.all':'All','f.pending':'Pending','f.level':'Current level','f.perday':'Hours per day','f.deadline':'Target date','f.months':'Months',
   's.done':'Done','s.half':'Partial','s.undone':'Missed','s.hours':'Planned hours',
-  'today.h':'Today','today.new':'New task','today.add':'Add task','today.ai':'🤖 Let AI build a schedule',
+  'today.h':'Today','today.new':'New task','today.add':'Add task','today.ai':'Let AI build a schedule',
   'today.aibox':'AI daily schedule','today.import':'Add to tasks','today.res':'Today\u2019s result','today.timer':'Focus timer','today.list':'Tasks',
   'timer.work':'25 minutes of focus, 5 minutes of rest','timer.break':'Break time — 5 minutes','timer.start':'Start','timer.pause':'Pause','timer.resume':'Resume','timer.reset':'Reset',
   'chat.h':'AI chat','chat.sub':'Ask anything, get explanations, request a plan.','chat.ph':'Type your question…','chat.clear':'Clear chat',
@@ -729,7 +826,7 @@ const I18N = {
   'about.dev':'Developer','about.stack':'Tech stack','about.what':'Summary',
   'about.text':'StudyAI is an AI-assisted study platform for students: daily tasks, an AI mentor, self-testing quizzes, spaced-repetition flashcards, statistics, streaks and levels. Data lives on your device; cloud backup is optional.',
   'set.h':'Settings','set.sub':'Profile, appearance, language and data.','set.lang':'Language','set.langhint':'The AI replies in the selected language.',
-  'set.theme':'Appearance','set.blue':'Blue','set.dark':'Dark','set.light':'Light','set.profile':'Profile','set.target':'Daily hour goal',
+  'set.theme':'Appearance','set.blue':'Lapis','set.dark':'Dark','set.light':'Light','set.profile':'Profile','set.target':'Daily hour goal',
   'set.cloud':'Cloud backup','set.push':'Save to cloud','set.pull':'Load from cloud','set.cloudhint':'Signed in with Google? Open the same data on any device.',
   'set.ai':'AI status','set.aiunknown':'Not checked','set.aicheck':'Check connection','set.data':'Data','set.export':'Download backup',
   'set.import':'Restore from backup','set.danger':'Danger zone','set.wipe':'Delete all data',
@@ -786,7 +883,10 @@ let xp       = LS.get('sai-xp', 0);
 let earned   = LS.get('sai-badges', []);
 let taskFilter='all', histFilter='all', actChart=null, pctChart=null, deferredPrompt=null;
 const $ = id => document.getElementById(id);
-const todayKey = () => new Date().toISOString().slice(0,10);
+/* Mahalliy sana (YYYY-MM-DD). toISOString() UTC beradi va Toshkentda
+   00:00-05:00 oralig'idagi vazifani kechagi kunga yozib qo'yardi. */
+const dkey = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const todayKey = () => dkey(new Date());
 
 /* ==================== HELPERS ==================== */
 function track(name, params){
@@ -915,8 +1015,9 @@ const LEVELS_EN = ['Beginner','Explorer','Builder','Consistent','Experienced','M
 function levelOf(x){ return Math.min(LEVELS.length, Math.floor(x/250)+1); }
 function addXP(n){
   xp += n; LS.set('sai-xp', xp);
-  paintUser(); checkBadges();
+  paintUser(); checkBadges(); renderDay();
 }
+const BADGE_ICONS = {"first": "sprout", "ten": "book", "fifty": "library", "s3": "flame", "s7": "zap", "s30": "trophy", "quiz": "brain", "quiz10": "crosshair", "cards": "layers", "lvl3": "star"};
 const BADGES = [
   {id:'first', e:'🌱', uz:'Ilk qadam', en:'First step', duz:'Birinchi vazifa', den:'First task', ok:st=>st.total>=1},
   {id:'ten', e:'📘', uz:'10 vazifa', en:'10 tasks', duz:'10 ta bajarildi', den:'10 completed', ok:st=>st.done>=10},
@@ -941,7 +1042,7 @@ function checkBadges(){
   BADGES.forEach(b => {
     if (!earned.includes(b.id) && b.ok(st)){
       earned.push(b.id); LS.set('sai-badges', earned);
-      toast(s('badgeNew') + ' ' + b.e + ' ' + (lang==='en'?b.en:b.uz), 'ok');
+      toast(s('badgeNew') + ' ' + (lang==='en'?b.en:b.uz), 'ok');
     }
   });
 }
@@ -949,7 +1050,7 @@ function renderBadges(){
   const st = badgeState();
   $('badgeGrid').innerHTML = BADGES.map(b => {
     const on = earned.includes(b.id) || b.ok(st);
-    return '<div class="badge ' + (on?'on':'') + '"><div class="e">' + b.e + '</div><div class="n">' +
+    return '<div class="badge ' + (on?'on':'') + '"><div class="e"><svg class="ic" aria-hidden="true"><use href="#i-' + BADGE_ICONS[b.id] + '"/></svg></div><div class="n">' +
       (lang==='en'?b.en:b.uz) + '</div><div class="d">' + (lang==='en'?b.den:b.duz) + '</div></div>';
   }).join('');
 }
@@ -1017,14 +1118,14 @@ function renderTasks(){
   $('taskCount').textContent = today.length ? '('+today.length+')' : '';
   $('tasksList').innerHTML = shown.length ? shown.map(t=>{
     const meta = [t.hours?t.hours+'h':'', t.note].filter(Boolean).join(' · ');
-    return '<div class="task-item '+(t.status!=='pending'?t.status:'')+'"><div class="task-head"><div style="flex:1">' +
+    return '<div id="task-'+t.id+'" class="task-item '+(t.status!=='pending'?t.status:'')+'"><div class="task-head"><div style="flex:1">' +
       '<div class="task-title">'+esc(t.name)+'</div>'+(meta?'<div class="task-meta">'+esc(meta)+'</div>':'')+'</div>'+
-      '<button class="icon-btn" onclick="deleteTask('+t.id+')">&#10005;</button></div><div class="status-btns">'+
+      '<button class="icon-btn" aria-label="O\u2018chirish" onclick="deleteTask('+t.id+')"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="status-btns">'+
       '<button class="status-btn s-done '+(t.status==='done'?'active':'')+'" onclick="setStatus('+t.id+',\'done\')">'+T('s.done')+'</button>'+
       '<button class="status-btn s-half '+(t.status==='half'?'active':'')+'" onclick="setStatus('+t.id+',\'half\')">'+T('s.half')+'</button>'+
       '<button class="status-btn s-undone '+(t.status==='undone'?'active':'')+'" onclick="setStatus('+t.id+',\'undone\')">'+T('s.undone')+'</button>'+
       '</div></div>';
-  }).join('') : '<div class="empty"><div class="ico">&#128203;</div><div>'+(today.length?s('emptyFilter'):s('emptyTasks'))+'</div></div>';
+  }).join('') : '<div class="empty"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-list"/></svg></div><div>'+(today.length?s('emptyFilter'):s('emptyTasks'))+'</div></div>';
 
   const done=today.filter(t=>t.status==='done').length, half=today.filter(t=>t.status==='half').length,
         undone=today.filter(t=>t.status==='undone').length, hours=today.reduce((a,t)=>a+(t.hours||0),0);
@@ -1034,6 +1135,31 @@ function renderTasks(){
   $('progPct').textContent = pct+'%'; $('progBar').style.width = pct+'%';
   $('cDone').textContent=done; $('cHalf').textContent=half; $('cUndone').textContent=undone;
   $('cHours').textContent = hours ? (Math.round(hours*10)/10) : 0;
+  renderDay();
+}
+
+/* ==================== KUN CHIZIG'I ==================== */
+function renderDay(){
+  const today = allTasks.filter(t=>t.dateKey===todayKey());
+  const en = lang==='en';
+  const target = Number(userInfo.target) || 3;
+  const planned = Math.round(today.reduce((a,t)=>a+(t.hours||0),0)*10)/10;
+  $('dayHours').textContent = planned;
+  $('dayTarget').textContent = en ? 'of ' + target + ' hours planned' : '/ ' + target + ' soat rejalangan';
+  let line = today.slice().reverse().map(t =>
+    '<button type="button" class="seg '+(t.status!=='pending'?t.status:'')+'" style="--h:'+(Number(t.hours)||1)+'" title="'+esc(t.name)+'" aria-label="'+esc(t.name)+'" onclick="showTask('+Number(t.id)+')">'+esc(t.name)+'</button>').join('');
+  const free = Math.round((target - planned)*10)/10;
+  if (free > 0) line += '<div class="seg free" style="--h:'+free+'"></div>';
+  $('dayLine').innerHTML = line;
+  $('dayNote').textContent = !today.length ? (en?'Add a task and it will fill your day.':"Vazifa qo\u2019shing \u2014 u kuningizdan joy oladi.")
+    : free > 0 ? (en? free+' hours still free.' : 'Yana '+free+' soat bo\u2019sh.')
+    : (en?'Your daily goal is fully planned.':"Kunlik maqsad to\u2019liq rejalandi.");
+  $('dayStreak').textContent = calcStreak().streak;
+  $('dayXp').textContent = xp;
+}
+function showTask(id){
+  const all = document.querySelector('[data-f="all"]'); if (all) setTaskFilter('all', all);
+  const el = $('task-'+id); if (el) el.scrollIntoView({block:'center'});
 }
 
 /* ==================== DAILY AI ==================== */
@@ -1120,7 +1246,7 @@ function renderChat(){
     const q = lang==='en'
       ? ['Explain this topic simply','What should I start with today?','I cannot focus, what now?']
       : ['Mavzuni sodda tushuntir','Bugun nimadan boshlay?','Diqqatimni jamlay olmayapman'];
-    box.innerHTML = '<div class="empty" style="margin:auto"><div class="ico">&#129302;</div><div>'+s('chatStart')+'</div>'+
+    box.innerHTML = '<div class="empty" style="margin:auto"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></div><div>'+s('chatStart')+'</div>'+
       '<div class="chips" style="justify-content:center;margin-top:14px">'+
       q.map(x=>'<button class="chip" onclick="quickChat(this.textContent)">'+esc(x)+'</button>').join('')+'</div></div>';
     return;
@@ -1270,9 +1396,9 @@ function renderCards(){
   const area = $('reviewArea');
   renderAllCards();
   if (!area) return;
-  if (!cards.length){ area.innerHTML = '<div class="empty"><div class="ico">&#127183;</div><div>'+
+  if (!cards.length){ area.innerHTML = '<div class="empty"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></div><div>'+
     (lang==='en'?'No cards yet. Generate some or take a quiz.':'Hali karta yo\u2019q. Test yeching yoki mavzu kiriting.')+'</div></div>'; return; }
-  if (!due.length){ area.innerHTML = '<div class="empty"><div class="ico">&#9989;</div><div>'+s('reviewDone')+'</div></div>'; return; }
+  if (!due.length){ area.innerHTML = '<div class="empty"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-circle-check"/></svg></div><div>'+s('reviewDone')+'</div></div>'; return; }
   curCard = due[0];
   area.innerHTML =
     '<div class="card"><div class="card-title">'+(lang==='en'?'Review':'Takrorlash')+' · '+due.length+'</div>'+
@@ -1293,7 +1419,7 @@ function gradeCard(g){
   else curCard.box = Math.min(STEP.length-1, curCard.box+1);
   const days = STEP[curCard.box] || 0;
   const d = new Date(); d.setDate(d.getDate() + (g===0 ? 0 : Math.max(days,1)));
-  curCard.due = g===0 ? todayKey() : d.toISOString().slice(0,10);
+  curCard.due = g===0 ? todayKey() : dkey(d);
   if (g===0){ // bugun oxiriga surish
     cards = cards.filter(c=>c.id!==curCard.id); cards.push(curCard);
   }
@@ -1353,7 +1479,7 @@ function calcStreak(){
   let streak=0; const today=new Date();
   for(let i=0;i<400;i++){
     const d=new Date(today); d.setDate(d.getDate()-i);
-    const k=d.toISOString().slice(0,10);
+    const k=dkey(d);
     if (active.has(k)) streak++;
     else { if (i===0) continue; break; }
   }
@@ -1374,7 +1500,7 @@ function renderStats(){
   let dots='';
   for(let i=6;i>=0;i--){
     const d=new Date(); d.setDate(d.getDate()-i);
-    const k=d.toISOString().slice(0,10), x=g[k];
+    const k=dkey(d), x=g[k];
     let cls='d-miss', lab='·';
     if (x&&x.done>0){cls='d-done';lab=x.done;} else if (x&&x.half>0){cls='d-half';lab='½';}
     dots += '<div class="dot-wrap"><div class="dot '+cls+(i===0?' today':'')+'">'+lab+'</div><div class="dot-day">'+names[d.getDay()]+'</div></div>';
@@ -1388,16 +1514,29 @@ function renderStats(){
       '</td><td style="color:var(--undone)">'+d.undone+'</td><td style="color:'+col+';font-weight:700">'+pct+'%</td></tr>';
   }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--text3);padding:22px">—</td></tr>';
   renderBadges();
-  if (window.Chart){ buildActivity('week',g); buildPct(g); }
+  loadChart(() => { buildActivity('week',g); buildPct(g); });
+}
+/* Chart.js faqat Statistika ochilganda yuklanadi — sayt tezroq ochiladi */
+let chartScript = null;
+function loadChart(done){
+  if (window.Chart) return done();
+  if (!chartScript){
+    chartScript = document.createElement('script');
+    chartScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js';
+    chartScript.onerror = () => { chartScript.remove(); chartScript = null; };
+    document.head.appendChild(chartScript);
+  }
+  chartScript.addEventListener('load', done, {once:true});
 }
 function buildActivity(type,g){
+  if (!window.Chart) return;
   if (actChart) actChart.destroy();
   const tick=cssVar('--text3'), grid=cssVar('--border');
   let labels=[],D=[],H=[],U=[];
   const names = lang==='en'?['Su','Mo','Tu','We','Th','Fr','Sa']:['Ya','Du','Se','Ch','Pa','Ju','Sh'];
   if (type==='week'){
     for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i);
-      const k=d.toISOString().slice(0,10), x=g[k]||{done:0,half:0,undone:0};
+      const k=dkey(d), x=g[k]||{done:0,half:0,undone:0};
       labels.push(names[d.getDay()]); D.push(x.done); H.push(x.half); U.push(x.undone); }
   } else {
     labels=['-4','-3','-2',lang==='en'?'now':'hozir']; D=[0,0,0,0];H=[0,0,0,0];U=[0,0,0,0];
@@ -1418,7 +1557,7 @@ function buildPct(g){
   const names = lang==='en'?['Su','Mo','Tu','We','Th','Fr','Sa']:['Ya','Du','Se','Ch','Pa','Ju','Sh'];
   const labels=[],data=[];
   for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i);
-    const k=d.toISOString().slice(0,10), x=g[k];
+    const k=dkey(d), x=g[k];
     labels.push(names[d.getDay()]);
     if (x){ const tot=x.done+x.half+x.undone+x.pending; data.push(tot?Math.round(((x.done+x.half*0.5)/tot)*100):0); } else data.push(0); }
   pctChart = new Chart($('pctChart'),{ type:'line',
@@ -1446,12 +1585,12 @@ function renderHistory(){
     '<div class="history-preview">'+esc((h.result||'').slice(0,160))+'</div>'+
     '<div style="display:flex;gap:8px;margin-top:11px"><button class="btn btn-ghost btn-sm" onclick="openModal('+h.id+')">'+(lang==='en'?'Open':'Ochish')+'</button>'+
     '<button class="btn btn-danger btn-sm" onclick="deleteHistory('+h.id+')">&#10005;</button></div></div>'
-  ).join('') : '<div class="empty"><div class="ico">&#128218;</div><div>—</div></div>';
+  ).join('') : '<div class="empty"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-library"/></svg></div><div>—</div></div>';
 }
 function deleteHistory(id){ history=history.filter(h=>h.id!=id); LS.set('sai-history',history); renderHistory(); }
 function openModal(id){
   const h=history.find(x=>x.id==id); if(!h) return;
-  $('modalTitle').textContent=h.goal||''; $('modalContent').innerHTML=md(h.result||''); $('modal').classList.add('open');
+  $('modalTitle').textContent=h.goal||''; $('modalContent').innerHTML=md(h.result||''); $('modal').classList.add('open'); document.querySelector('.modal-close').focus();
 }
 function closeModal(){ $('modal').classList.remove('open'); }
 
@@ -1467,7 +1606,7 @@ function toggleTimer(){
     if (tSec<=0){
       clearInterval(tRun); tRun=null; tBreak=!tBreak;
       tTotal=tSec=tBreak?5*60:25*60;
-      $('timerIcon').textContent=tBreak?'☕':'🍅';
+      $('timerIcon').innerHTML=tBreak?'<svg class="ic" aria-hidden="true"><use href="#i-coffee"/></svg>':'<svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg>';
       $('timerLabel').textContent=tBreak?T('timer.break'):T('timer.work');
       $('timerToggle').textContent=T('timer.start');
       paintTimer(); if (!tBreak) addXP(0); else addXP(8);
@@ -1476,7 +1615,7 @@ function toggleTimer(){
     }
   },1000);
 }
-function resetTimer(){ clearInterval(tRun); tRun=null; tBreak=false; tTotal=tSec=25*60; $('timerIcon').textContent='🍅'; $('timerToggle').textContent=T('timer.start'); paintTimer(); }
+function resetTimer(){ clearInterval(tRun); tRun=null; tBreak=false; tTotal=tSec=25*60; $('timerIcon').innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg>'; $('timerToggle').textContent=T('timer.start'); paintTimer(); }
 
 /* ==================== CLOUD SYNC ==================== */
 let syncTimer=null;
@@ -1533,11 +1672,14 @@ function paintUser(){
   $('userName').value = userInfo.name || ''; $('userGoal').value = userInfo.goal || ''; $('userTarget').value = userInfo.target || '';
 }
 function saveUserInfo(){
+  setTimeout(renderDay, 0);
   userInfo.name=$('userName').value.trim(); userInfo.goal=$('userGoal').value.trim();
   userInfo.target=parseFloat($('userTarget').value)||null;
   LS.set('sai-user',userInfo); paintUser(); toast(s('saved'),'ok'); queueSync();
 }
 function setTheme(x){
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = {blue:'#071a1e', dark:'#0a0a0c', light:'#eef5f4'}[x] || '#071a1e';
   document.documentElement.setAttribute('data-theme',x); localStorage.setItem('sai-theme',x);
   ['blue','dark','light'].forEach(k=>{ const b=$('theme-'+k); if(b) b.classList.toggle('active',k===x); });
   const m=document.querySelector('meta[name=theme-color]'); if(m) m.setAttribute('content',cssVar('--bg'));
@@ -1616,6 +1758,18 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferr
   if ($('landing').style.display !== 'none') $('loginInstallBtn').style.display='block'; });
 window.addEventListener('appinstalled', ()=>{ $('installBtn').style.display='none'; $('loginInstallBtn').style.display='none'; track('pwa_installed'); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
+
+/* ==================== QULAYLIK ==================== */
+/* Nomsiz maydonlarga (ekran o'quvchi dasturlar uchun) nom beramiz */
+function a11y(){
+  document.querySelectorAll('input:not([type=hidden]):not([type=file]),textarea,select').forEach(f => {
+    if (f.labels && f.labels.length) return;
+    const label = f.closest('.form-group')?.querySelector('label');
+    if (label && f.id) label.htmlFor = f.id;
+    else if (!f.getAttribute('aria-label')) f.setAttribute('aria-label', f.placeholder || f.id);
+  });
+}
+window.addEventListener('load', () => { a11y(); renderDay(); });
 
 /* ==================== INIT ==================== */
 (function init(){

@@ -70,6 +70,9 @@ function setFilter(f, el){
   load();
 }
 
+/* Foydalanuvchi yozgan har qanday matn HTML bo'lib ishlamasligi uchun */
+function esc(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
 async function load(){
   const key = document.getElementById('key').value.trim();
   if (!key) return;
@@ -77,17 +80,17 @@ async function load(){
   document.getElementById('err').textContent = '';
   document.getElementById('stat').textContent = 'Yuklanmoqda…';
   try{
-    const r = await fetch('/api/admin?key=' + encodeURIComponent(key) + '&view=' + currentView);
+    const r = await fetch('/api/admin?view=' + currentView, { headers: { 'x-admin-key': key } });
     const d = await r.json();
     if (d.error){ document.getElementById('err').textContent = d.error.message; document.getElementById('stat').textContent=''; document.getElementById('tableWrap').innerHTML=''; return; }
 
     if (currentView === 'users'){
       document.getElementById('stat').innerHTML = '<span class="stat">' + d.total + '</span> ro\u2019yxatdan o\u2019tgan foydalanuvchi';
       const rows = d.users.map(u => '<tr>' +
-        '<td>' + (u.picture ? '<img class="avatar" src="'+u.picture+'">' : '') + (u.name||'') + ' ' + (u.surname||'') + '</td>' +
-        '<td>' + (u.email||'—') + '</td>' +
-        '<td>' + (u.age||'—') + '</td>' +
-        '<td>' + (u.lang||'—') + '</td>' +
+        '<td>' + (/^https:\/\//.test(u.picture||'') ? '<img class="avatar" alt="" src="'+esc(u.picture)+'">' : '') + esc(u.name) + ' ' + esc(u.surname) + '</td>' +
+        '<td>' + esc(u.email||'—') + '</td>' +
+        '<td>' + esc(u.age||'—') + '</td>' +
+        '<td>' + esc(u.lang||'—') + '</td>' +
         '<td>' + (u.signed_up_at ? new Date(u.signed_up_at).toLocaleString() : '—') + '</td>' +
         '</tr>').join('');
       document.getElementById('tableWrap').innerHTML = d.users.length ?
@@ -99,9 +102,9 @@ async function load(){
       const allowed = activityFilter==='all' ? null : activityFilter.split(',');
       const filtered = allowed ? d.activity.filter(a => allowed.includes(a.type)) : d.activity;
       const rows = filtered.map(a => '<tr>' +
-        '<td>' + (a.email||'—') + '</td>' +
-        '<td><span class="tag">' + (labels[a.type]||a.type) + '</span></td>' +
-        '<td class="detail">' + (a.detail||'') + '</td>' +
+        '<td>' + esc(a.email||'—') + '</td>' +
+        '<td><span class="tag">' + esc(labels[a.type]||a.type) + '</span></td>' +
+        '<td class="detail">' + esc(a.detail) + '</td>' +
         '<td>' + (a.created_at ? new Date(a.created_at).toLocaleString() : '—') + '</td>' +
         '</tr>').join('');
       document.getElementById('tableWrap').innerHTML = filtered.length ?
